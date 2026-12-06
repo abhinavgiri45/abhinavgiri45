@@ -1,8 +1,7 @@
 <div align="center">
 
-<img src="./assets/hero-banner.gif" alt="Abhinav Giri — liquid glass with violet motion" width="100%">
+<img src="./assets/hero-banner.gif" alt="Abhinav Giri — dark violet studio cover with a particle monogram and animated liquid glass" width="100%">
 
-# Abhinav Giri
 ### Software · Products · Experiments
 
 [![GitHub Developer Program](https://img.shields.io/badge/GitHub-Developer%20Program-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhinavgiri45)
@@ -15,11 +14,7 @@
 </div>
 
 <div align="center">
-  <img src="https://avatars.githubusercontent.com/u/238030944?v=4" alt="Abhinav Giri's GitHub profile photo" width="96" height="96">
-  <br>
-  <sub>the person behind the builds</sub>
-  <br>
-  <img src="./assets/violet-liquid-loop.gif" alt="A hand-drawn glass of violet liquid in motion" width="190">
+  <img src="./assets/violet-liquid-loop.gif" alt="Violet liquid swirling inside a glass vessel" width="250">
 </div>
 
 ### Currently building
@@ -50,6 +45,8 @@
 
 ### GitHub activity
 
+Live contribution and repository telemetry, with the weekly rhythm and streak below.
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-stats.svg" alt="Live GitHub commits, stars, merged pull requests, issues, and rank" width="100%">
 </div>
@@ -77,10 +74,15 @@
   <img src="https://github-profile-trophy-zeta.vercel.app/?username=abhinavgiri45&title=Commits,PullRequest,Repositories,MultipleLang,Stars,Followers,Issues&theme=radical&no-frame=true&no-bg=true&margin-w=6" alt="Abhinav's GitHub engineering trophies" width="100%">
 </div>
 
-### From the workbench
+### GitHub Stats & Telemetry
 
 <div align="center">
   <img src="./assets/github-stats-dashboard.png" alt="A visual map of languages and project focus; activity metrics above are live" width="100%">
+</div>
+
+### Engineering Highlights
+
+<div align="center">
   <img src="./assets/activity-highlights.png" alt="How I like to build: start small, keep the details, make it ownable, ship and learn" width="100%">
 </div>
 

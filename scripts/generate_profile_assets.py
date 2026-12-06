@@ -6,6 +6,7 @@ import math
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -134,28 +135,64 @@ def squiggle(draw, points, color, width=3):
     draw.line(points, fill=color, width=width, joint="curve")
 
 
-# Hero animation: liquid levels shift, bubbles rise, and reflected light travels.
+# Hero animation: an orbiting particle monogram, glass panels, and violet liquid.
 hero_frames = []
 for frame in range(24):
     phase = frame * math.tau / 24
     im = background((1360, 430), seed=19).convert("RGBA")
     d = ImageDraw.Draw(im)
-    # Deliberately asymmetric composition with a small hand-drawn label strip.
-    label(im, (62, 48), "ABHINAV GIRI", 54, PAPER, True)
-    label(im, (67, 122), "SOFTWARE  /  PRODUCTS  /  EXPERIMENTS", 16, GOLD, True)
-    squiggle(d, [(68,160),(144,157),(210,161),(280,154),(365,159)], (139,92,246,205), 3)
-    label(im, (68, 190), "I like making useful things", 25, PAPER)
-    label(im, (68, 227), "and seeing how far an idea can go.", 25, PAPER)
-    label(im, (68, 310), "PUSTAKVERSE     GIRI ORBIT     GIRI OS", 17, SOFT, True)
-    label(im, (68, 358), "ONE SYSTEM. INFINITE POSSIBILITIES.", 13, "#8d7ba8")
-    liquid_vessel(im, (860, 34, 320, 374), phase, bubbles=True)
-    # A second small glass catches the moving highlight and makes the liquid loop richer.
-    liquid_vessel(im, (1176, 208, 116, 194), -phase*1.35, bubbles=False)
-    glint_x = 830 + int((frame * 41) % 470)
-    d = ImageDraw.Draw(im)
-    d.line((glint_x-42, 83+math.sin(phase)*15, glint_x, 79+math.sin(phase)*15), fill=(251,191,36,140), width=2)
-    d.ellipse((glint_x-3,76+math.sin(phase)*15,glint_x+3,82+math.sin(phase)*15), fill=GOLD)
+    # Fine orbital paths and a seeded star portrait made from the initials.
+    cx, cy = 1020, 210
+    for radius, alpha, speed in [(116, 55, 1), (148, 30, -1), (82, 32, 1)]:
+        d.arc((cx-radius,cy-radius,cx+radius,cy+radius), 192+int(phase*20*speed), 352+int(phase*20*speed), fill=(187,151,255,alpha), width=1)
+    # Particles follow a custom AG monogram, with a sparse halo around the letterform.
+    rng = np.random.default_rng(715)
+    glyph = Image.new("L", (220, 150), 0)
+    ImageDraw.Draw(glyph).text((20, 13), "AG", font=font(94, True), fill=255, stroke_width=1)
+    mask_data = np.asarray(glyph)
+    gy, gx = np.where(mask_data > 64)
+    take = rng.choice(len(gx), size=min(680, len(gx)), replace=False)
+    pulse = .78 + .22*math.sin(phase)
+    for j in take:
+        px = cx - 93 + gx[j] + rng.normal(0, 1.2)
+        py = cy - 64 + gy[j] + rng.normal(0, 1.2)
+        r = 1 if j % 4 else 2
+        alpha = int((120 + (j % 4)*28)*pulse)
+        d.ellipse((px-r,py-r,px+r,py+r), fill=(246,221,255,alpha))
+    # A few drifting points break the typography's hard edge and catch the light.
+    for j in range(48):
+        theta = rng.random()*math.tau
+        rr = rng.uniform(82, 132)
+        px = cx + math.cos(theta+phase*.08)*rr
+        py = cy + math.sin(theta+phase*.08)*rr*.68
+        d.ellipse((px-1,py-1,px+1,py+1), fill=(207,177,255,115))
+    label(im, (76, 56), "ABHINAV GIRI", 49, PAPER, True)
+    label(im, (80, 122), "A SMALL STUDIO FOR BIG IDEAS", 15, GOLD, True)
+    squiggle(d, [(80,157),(156,153),(230,158),(310,151),(394,155)], (167,139,250,185), 2)
+    label(im, (80, 187), "I build useful things,", 23, PAPER)
+    label(im, (80, 222), "then keep making them better.", 23, PAPER)
+    # A quiet glass plaque carries the three projects like a real portfolio index.
+    d.rounded_rectangle((76,296,770,373), radius=16, fill=(19,10,40,178), outline=(160,126,229,120), width=1)
+    label(im, (99, 310), "IN THE WORKS", 11, GOLD, True)
+    label(im, (99, 337), "PustakVerse   ·   Giri Orbit   ·   Giri OS", 17, PAPER, True)
+    label(im, (908, 375), "ONE SYSTEM. INFINITE POSSIBILITIES.", 11, SOFT, True)
+    # Liquid vessel remains part of the visual identity; highlights travel each loop.
+    liquid_vessel(im, (840, 45, 235, 300), phase, bubbles=True)
+    # Bright monogram floats beside the glass, clear of its liquid silhouette.
+    for radius in (68, 92):
+        d.arc((1170-radius,210-radius,1170+radius,210+radius), 205+int(phase*12), 335+int(phase*12), fill=(200,171,255,70), width=1)
+    for j in take[:430]:
+        px = 1170 - 84 + gx[j]*.78 + rng.normal(0, .8)
+        py = 210 - 45 + gy[j]*.78 + rng.normal(0, .8)
+        r = 1 if j % 3 else 2
+        d.ellipse((px-r,py-r,px+r,py+r), fill=(250,224,255,205))
+    label(im, (1079, 320), "ABHINAV  /  AG", 12, GOLD, True)
+    glint_x = 825 + int((frame * 37) % 410)
+    d.line((glint_x-28, 54+math.sin(phase)*10, glint_x, 52+math.sin(phase)*10), fill=(251,191,36,150), width=2)
+    d.ellipse((glint_x-2,49+math.sin(phase)*10,glint_x+2,55+math.sin(phase)*10), fill=GOLD)
     hero_frames.append(im.convert("RGB"))
+hero_palette = hero_frames[0].quantize(colors=128, method=Image.Quantize.FASTOCTREE)
+hero_frames = [frame.quantize(palette=hero_palette, dither=Image.Dither.NONE) for frame in hero_frames]
 hero_frames[0].save(OUT/"hero-banner.gif", save_all=True, append_images=hero_frames[1:], duration=95, loop=0, optimize=True, disposal=2)
 
 # A second close-up liquid loop for use as a small animated signature in the README.
@@ -166,28 +203,37 @@ for frame in range(20):
     label(im, (38, 26), "LIQUID STUDY  /  01", 15, GOLD, True)
     liquid_vessel(im, (112, 65, 276, 405), phase, bubbles=True)
     liquid_frames.append(im.convert("RGB"))
+liquid_palette = liquid_frames[0].quantize(colors=128, method=Image.Quantize.FASTOCTREE)
+liquid_frames = [frame.quantize(palette=liquid_palette, dither=Image.Dither.NONE) for frame in liquid_frames]
 liquid_frames[0].save(OUT/"violet-liquid-loop.gif", save_all=True, append_images=liquid_frames[1:], duration=100, loop=0, optimize=True, disposal=2)
 
 
-# Project card, composed like an annotated studio sheet instead of a dashboard tile.
+# Project card: three separate violet glass panes with restrained gold details.
 im = background((1360, 570), seed=27).convert("RGBA")
-label(im, (56, 45), "THINGS I'M MAKING", 34, GOLD, True)
-label(im, (60, 98), "Three different problems, three different kinds of build.", 18, SOFT)
+label(im, (56, 40), "ABOUT  /  FROM IDEA TO PRODUCTION", 30, GOLD, True)
+label(im, (60, 88), "A few things taking shape at my desk.", 17, SOFT)
 projects = [
-    ("01", "PUSTAKVERSE", "Books, discovery, and a calmer place to learn.", "https://pustakverse.pages.dev/"),
-    ("02", "GIRI ORBIT", "A browser-based workspace for everyday making.", "https://giri-orbit.pages.dev/   /   giri-orbit"),
-    ("03", "GIRI OS", '"ONE SYSTEM. INFINITE POSSIBILITIES."', "https://giri-os.pages.dev/"),
+    ("01", "PUSTAKVERSE", "Books, discovery, and a calmer place to learn.", "pustakverse.pages.dev"),
+    ("02", "GIRI ORBIT", "A browser-based workspace for everyday making.", "giri-orbit.pages.dev   /   giri-orbit"),
+    ("03", "GIRI OS", '"ONE SYSTEM. INFINITE POSSIBILITIES."', "giri-os.pages.dev"),
 ]
 for i, (number, name, desc, url) in enumerate(projects):
-    y = 166 + i*120
+    x = 58 + i*421
+    y = 140
     d = ImageDraw.Draw(im)
-    d.line((61,y+97,1284,y+97), fill=(153,121,194,92), width=1)
-    label(im, (70,y+13), number, 15, GOLD, True)
-    label(im, (139,y+6), name, 24, PAPER, True)
-    label(im, (140,y+44), desc, 16, SOFT)
-    label(im, (735,y+32), url, 15, "#e3d6ff")
-    # Fine, uneven marker line adds an intentional hand-annotated accent.
-    squiggle(d, [(1230,y+22),(1248,y+19),(1264,y+24),(1284,y+18)], (251,191,36,210), 2)
+    # Soft shadow, translucent inset, and offset highlight make the panes feel like glass.
+    d.rounded_rectangle((x+3,y+8,x+394,y+363),radius=22,fill=(5,3,13,130))
+    d.rounded_rectangle((x,y,x+390,y+354),radius=22,fill=(27,15,54,205),outline=(149,116,214,175),width=2)
+    d.line((x+24,y+2,x+112,y+2),fill=(230,211,255,220),width=2)
+    d.ellipse((x+26,y+32,x+52,y+58),fill=(106,64,181,210),outline=(201,174,255,210),width=1)
+    label(im, (x+33,y+35), number, 11, PAPER, True)
+    label(im, (x+24,y+86), name, 22, PAPER, True)
+    d.line((x+24,y+125,x+106,y+125),fill=(251,191,36,215),width=3)
+    label(im, (x+24,y+151), desc, 15, SOFT)
+    label(im, (x+24,y+259), url, 12, "#e3d6ff")
+    d.rounded_rectangle((x+24,y+303,x+144,y+333),radius=15,fill=(96,59,160,120),outline=(179,146,239,155),width=1)
+    label(im,(x+40,y+309),"OPEN PROJECT  >",10,GOLD,True)
+label(im, (60, 527), "IDEAS IN MOTION  ·  BUILT IN PUBLIC", 12, "#8d7ba8", True)
 im.convert("RGB").save(OUT/"about-id-card.png", optimize=True)
 
 
@@ -198,14 +244,17 @@ plt.rcParams.update({
     "font.family": "DejaVu Sans", "savefig.facecolor": INK,
 })
 fig = plt.figure(figsize=(15,8.5), dpi=150)
-fig.suptitle("GITHUB / WORK IN MOTION", color=GOLD, fontsize=21, fontweight="bold", x=.075, ha="left", y=.97)
-fig.text(.076,.93,"A visual map of the languages and projects I spend time on",color=SOFT,fontsize=10)
-for i,(title,value) in enumerate([("CURRENTLY","BUILDING"),("FAVORITE MODE","ITERATING"),("NEXT UP","MORE TO SHIP"),("STATUS","IN PROGRESS")]):
-    ax=fig.add_axes([.075+i*.225,.79,.195,.105]); ax.set_facecolor("#21103f")
-    for spine in ax.spines.values(): spine.set_color("#7657a7")
+fig.suptitle("GITHUB / WORK IN MOTION", color=GOLD, fontsize=19, fontweight="bold", x=.075, ha="left", y=.985)
+fig.text(.076,.928,"A visual map of the languages and projects I spend time on",color=SOFT,fontsize=10)
+tiles=[("CURRENTLY","BUILDING"),("FAVORITE MODE","ITERATING"),("NEXT UP","MORE TO SHIP"),("STATUS","IN PROGRESS"),("FOCUS","PRODUCTS")]
+for i,(title,value) in enumerate(tiles):
+    xpos=.075+i*.185
+    fig.add_artist(FancyBboxPatch((xpos,.785),.165,.105,boxstyle="round,pad=0.004,rounding_size=0.014",transform=fig.transFigure,facecolor="#21103f",edgecolor="#7657a7",linewidth=1.1,zorder=0))
+    ax=fig.add_axes([xpos+.009,.792,.147,.087]); ax.set_facecolor("none")
+    for spine in ax.spines.values(): spine.set_visible(False)
     ax.set_xticks([]); ax.set_yticks([])
-    ax.text(.08,.65,title,color=SOFT,fontsize=9,transform=ax.transAxes)
-    ax.text(.08,.18,value,color=GOLD,fontsize=12,fontweight="bold",transform=ax.transAxes)
+    ax.text(.02,.68,title,color=SOFT,fontsize=8.5,transform=ax.transAxes)
+    ax.text(.02,.12,value,color=GOLD,fontsize=11,fontweight="bold",transform=ax.transAxes)
 
 ax=fig.add_axes([.085,.48,.54,.22]); x=np.arange(12); y=np.array([3,5,4,7,6,9,7,10,8,12,10,13])
 ax.plot(x,y,color=VIOLET,lw=7,alpha=.14); ax.plot(x,y,color=GOLD,lw=2.3,marker="o",ms=4)
