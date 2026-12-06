@@ -1,5 +1,10 @@
 name: Generate Contribution Snake
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/snake.yml
   schedule:
     - cron: "23 4 * * *"
   workflow_dispatch:
