@@ -287,14 +287,18 @@ notes=[
     ("04","SHIP, THEN LEARN","Real feedback beats guessing from the sidelines."),
 ]
 for i,(num,head,body) in enumerate(notes):
-    col=i%2; row=i//2; x=64+col*646; y=162+row*158
+    col=i%2; row=i//2; x=64+col*646; y=150+row*166
     d=ImageDraw.Draw(im)
-    d.line((x,y+112,x+570,y+112),fill=(153,121,194,100),width=1)
-    label(im,(x,y),num,17,GOLD,True)
-    label(im,(x+58,y-3),head,21,PAPER,True)
-    label(im,(x+59,y+39),body,15,SOFT)
-    d.ellipse((x+530,y+11,x+548,y+29),outline=(167,139,250,210),width=2)
-    d.ellipse((x+536,y+17,x+542,y+23),fill=GOLD)
+    d.rounded_rectangle((x+4,y+8,x+578,y+145),radius=18,fill=(5,3,13,150))
+    d.rounded_rectangle((x,y,x+570,y+136),radius=18,fill=(29,15,58,205),outline=(145,108,211,170),width=2)
+    d.line((x+22,y+2,x+112,y+2),fill=(226,207,255,210),width=2)
+    d.ellipse((x+22,y+24,x+56,y+58),fill=(91,58,151,190),outline=(193,164,247,185),width=1)
+    label(im,(x+31,y+31),num,13,GOLD,True)
+    label(im,(x+74,y+25),head,20,PAPER,True)
+    label(im,(x+74,y+68),body,14,SOFT)
+    d.ellipse((x+520,y+29,x+546,y+55),outline=(167,139,250,210),width=2)
+    d.ellipse((x+529,y+38,x+537,y+46),fill=GOLD)
+    squiggle(d,[(x+74,y+108),(x+162,y+104),(x+249,y+109),(x+336,y+102)],(139,92,246,150),2)
 im.convert("RGB").save(OUT/"activity-highlights.png",optimize=True)
 
 print("Generated profile visuals in", OUT)
