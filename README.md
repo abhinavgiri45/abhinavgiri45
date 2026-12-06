@@ -56,6 +56,12 @@ I am a passionate software engineer, founder, and builder dedicated to crafting 
 ### 📊 GitHub Activity & Metrics
 
 <div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=16&pause=1200&color=F472B6&center=true&vCenter=true&repeat=true&width=760&lines=Rank+A%2B+%7C+1%2C714+Commits+%7C+275+Merged+PRs;1%2C723+Total+Contributions+%7C+15-Day+Longest+Streak;Shell+%2B+JavaScript+%2B+HTML+%2B+Python+%2B+C%2B%2B" alt="Animated Metrics Ticker" />
+</div>
+
+<br />
+
+<div align="center">
   <img src="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-stats.svg" alt="Abhinav's GitHub Stats" width="48%" />
   <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=abhinavgiri45&layout=compact&theme=radical&hide_border=false&include_all_commits=true&count_private=true&animations=true" alt="Top Languages" width="48%" />
 </div>
