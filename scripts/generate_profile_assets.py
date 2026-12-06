@@ -245,7 +245,7 @@ plt.rcParams.update({
 })
 fig = plt.figure(figsize=(15,8.5), dpi=150)
 fig.suptitle("GITHUB / WORK IN MOTION", color=GOLD, fontsize=19, fontweight="bold", x=.075, ha="left", y=.985)
-fig.text(.076,.928,"A visual map of the languages and projects I spend time on",color=SOFT,fontsize=10)
+fig.text(.076,.928,"Illustrative focus mix  ·  live activity and language data in cards above",color=SOFT,fontsize=10)
 tiles=[("CURRENTLY","BUILDING"),("FAVORITE MODE","ITERATING"),("NEXT UP","MORE TO SHIP"),("STATUS","IN PROGRESS"),("FOCUS","PRODUCTS")]
 for i,(title,value) in enumerate(tiles):
     xpos=.075+i*.185
@@ -268,11 +268,11 @@ ax.grid(alpha=.14); ax.spines[:].set_color("#49376b")
 
 ax=fig.add_axes([.69,.47,.25,.26]); labels=["Python","JavaScript / TypeScript","HTML / CSS","Shell / Linux","C++"]; vals=[30,25,20,15,10]
 ax.pie(vals,labels=labels,colors=[GOLD,VIOLET,"#7c3aed","#38bdf8","#f472b6"],textprops={"color":PAPER,"fontsize":8},wedgeprops={"width":.42,"edgecolor":INK})
-ax.set_title("Languages I reach for",color=PAPER,fontsize=11,pad=12)
+ax.set_title("Languages  ·  illustrative mix",color=PAPER,fontsize=11,pad=12)
 
 ax=fig.add_axes([.69,.13,.25,.25]); labs=["Products","Web","Systems","Learning"]; vals=[38,27,20,15]
 ax.barh(labs,vals,color=[GOLD,VIOLET,"#7c3aed","#38bdf8"],height=.58); ax.invert_yaxis(); ax.set_xlim(0,42)
-ax.set_title("Project focus",loc="left",color=PAPER,fontsize=11,pad=12); ax.grid(axis="x",alpha=.14); ax.spines[:].set_color("#49376b")
+ax.set_title("Project focus  ·  illustration",loc="left",color=PAPER,fontsize=11,pad=12); ax.grid(axis="x",alpha=.14); ax.spines[:].set_color("#49376b")
 fig.savefig(OUT/"github-stats-dashboard.png",dpi=150,bbox_inches="tight",facecolor=INK); plt.close(fig)
 
 

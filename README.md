@@ -77,7 +77,7 @@ Live contribution and repository telemetry, with the weekly rhythm and streak be
 ### GitHub Stats & Telemetry
 
 <div align="center">
-  <img src="./assets/github-stats-dashboard.png" alt="A visual map of languages and project focus; activity metrics above are live" width="100%">
+  <img src="./assets/github-stats-dashboard.png" alt="Illustrative language and project-focus dashboard; live activity appears above" width="100%">
 </div>
 
 ### Engineering Highlights
