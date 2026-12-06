@@ -10,6 +10,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: read
+  pull-requests: read
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -21,9 +23,16 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+      - name: Add the live activity dashboard to the same output
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const render = require('./scripts/generate_github_stats.cjs');
+            await render({ github, context });
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: output
           publish_dir: dist
-          force_orphan: true
+          keep_files: true
