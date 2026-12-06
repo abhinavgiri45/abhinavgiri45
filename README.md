@@ -29,4 +29,3 @@
 
 *Thanks for stopping by — stay curious and keep building.*
 </div>
-```

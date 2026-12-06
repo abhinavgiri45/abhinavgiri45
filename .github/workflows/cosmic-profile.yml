@@ -27,4 +27,3 @@ jobs:
             git commit -m "chore: regenerate cosmic profile assets"
             git push origin main
           fi
-```
