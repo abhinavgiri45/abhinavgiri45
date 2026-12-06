@@ -1,32 +1,68 @@
 <div align="center">
 
-  <img src="./assets/hero-banner.gif" alt="Abhinav Giri — Cosmic Profile Banner" width="100%" />
+# Hi there, I'm Abhinav Giri 👋
+### Full-Stack Software Engineer & Product Builder
 
-  <br />
+[![GitHub Developer Program](https://img.shields.io/badge/GitHub-Developer%20Program%20Member-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhinavgiri45)
+[![X](https://img.shields.io/badge/X-black.svg?style=for-the-badge&logo=X&logoColor=white)](https://x.com/AbhinavGiri45)
+[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&logo=Instagram&logoColor=white)](https://instagram.com/abhinavgiri45)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:abhinavgiri370@gmail.com)
 
-  [![GitHub Developer Program](https://img.shields.io/badge/GitHub-Developer%20Program%20Member-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhinavgiri45)
-  [![X](https://img.shields.io/badge/X-@AbhinavGiri45-0f0f12?style=for-the-badge&logo=x&logoColor=white)](https://x.com/AbhinavGiri45)
-  [![Instagram](https://img.shields.io/badge/Instagram-@abhinavgiri45-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/abhinavgiri45)
-  [![Email](https://img.shields.io/badge/Email-Abhinav-D97706?style=for-the-badge&logo=gmail&logoColor=white)](mailto:abhinavgiri370@gmail.com)
+<p align="center">
+  <em>"Turning innovative ideas into scalable, real-world digital platforms."</em>
+</p>
 
-  <br />
+</div>
 
-  <img src="./assets/about-id-card.png" alt="About — From Idea to Production" width="100%" />
+---
 
-  <br />
+### 👨‍💻 About Me
 
-  <img src="./assets/github-stats-dashboard.png" alt="GitHub Stats & Telemetry Dashboard" width="100%" />
+I am a passionate software engineer, founder, and builder dedicated to crafting high-performance web applications, digital platforms, and developer tooling. 
 
-  <br />
+- 🚀 **Founder @ [PustakVerse](https://pustakverse.pages.dev/)**: Building a modern digital platform to make knowledge, curated books, and learning resources globally accessible.
+- 💻 **Founder @ [Giri Orbit](https://giri-orbit.pages.dev/)**: A complete cloud-free, privacy-first productivity suite featuring rich document authoring, kinetic presentation engines, and client-side PDF manipulation.
+- 🖥️ **Creator of [Giri OS](https://giri-os.pages.dev/)**: Working on an independent operating system with an original desktop environment, application ecosystem, software compatibility, and a vision for a complete computing platform.
+- 🛠️ **Engineering Focus**: Scalable distributed web systems, clean architecture, automated workflows, and modern UI engineering.
 
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-contribution-grid-snake.svg" />
-    <img alt="Contribution Snake Animation" src="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-contribution-grid-snake.svg" width="100%" />
-  </picture>
+---
 
-  <br />
+### 🛠️ Tech Stack & Tooling
 
-  <img src="./assets/activity-highlights.png" alt="Engineering Highlights" width="100%" />
+<div align="center">
 
+| Domain | Technologies |
+| :--- | :--- |
+| **Languages** | ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) |
+| **Frontend & Web** | ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) |
+| **Backend & Cloud** | ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) |
+| **DevOps & Tools** | ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white) ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white) |
+
+</div>
+
+---
+
+### 📊 GitHub Activity & Metrics
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-stats.svg" alt="Abhinav's GitHub Stats" width="48%" />
+  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=abhinavgiri45&layout=compact&theme=radical&hide_border=false&include_all_commits=true&count_private=true" alt="Top Languages" width="48%" />
+</div>
+
+<div align="center" style="margin-top: 15px;">
+  <img src="https://streak-stats.demolab.com/?user=abhinavgiri45&theme=radical&hide_border=false" alt="GitHub Streak" width="97%" />
+</div>
+
+---
+
+### 🏆 Engineering Trophies
+
+<div align="center">
+  <img src="https://github-profile-trophy-zeta.vercel.app/?username=abhinavgiri45&title=Commits,PullRequest,Repositories,MultipleLang,Stars,Followers,Issues&theme=radical&no-frame=false&no-bg=false&margin-w=4" alt="GitHub Trophies" />
+</div>
+
+---
+
+<div align="center">
+  <img src="https://komarev.com/ghpvc/?username=abhinavgiri45&label=PROFILE+VIEWS&color=0e75b6&style=flat-square" alt="Profile Views" />
 </div>
