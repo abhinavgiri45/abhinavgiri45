@@ -7,7 +7,7 @@ module.exports = async function generateGithubStats({ github, context }) {
     per_page: 1,
   });
 
-  const { data } = await github.graphql(`
+  const data = await github.graphql(`
     query($login: String!) {
       user(login: $login) {
         repositories(first: 100, ownerAffiliations: OWNER, orderBy: {field: PUSHED_AT, direction: DESC}) {

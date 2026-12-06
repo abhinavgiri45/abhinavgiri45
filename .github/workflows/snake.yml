@@ -5,6 +5,7 @@ on:
       - main
     paths:
       - .github/workflows/snake.yml
+      - scripts/generate_github_stats.cjs
   schedule:
     - cron: "23 4 * * *"
   workflow_dispatch:
