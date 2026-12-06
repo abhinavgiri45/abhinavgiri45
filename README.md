@@ -1,31 +1,36 @@
 <div align="center">
 
-# Hi there, I'm Abhinav Giri 👋
-### Full-Stack Software Engineer & Product Builder
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:181717,50:6d28d9,100:d97706&height=140&section=header&text=Abhinav%20Giri&fontSize=42&fontColor=ffffff&animation=twinkling" alt="Animated Header Banner" width="100%" />
 
-[![GitHub Developer Program](https://img.shields.io/badge/GitHub-Developer%20Program%20Member-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhinavgiri45)
-[![X](https://img.shields.io/badge/X-black.svg?style=for-the-badge&logo=X&logoColor=white)](https://x.com/AbhinavGiri45)
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&logo=Instagram&logoColor=white)](https://instagram.com/abhinavgiri45)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:abhinavgiri370@gmail.com)
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=A78BFA&center=true&vCenter=true&repeat=true&width=640&lines=Full-Stack+Software+Engineer+%26+Product+Builder;Founder+%40+PustakVerse+%26+Giri+Orbit;Creator+of+Giri+OS+%E2%80%94+ONE+SYSTEM.+INFINITE+POSSIBILITIES." alt="Typing SVG" />
+  </a>
 
-<p align="center">
-  <em>"Turning innovative ideas into scalable, real-world digital platforms."</em>
-</p>
+  <br />
+
+  [![GitHub Developer Program](https://img.shields.io/badge/GitHub-Developer%20Program%20Member-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhinavgiri45)
+  [![X](https://img.shields.io/badge/X-black.svg?style=for-the-badge&logo=X&logoColor=white)](https://x.com/AbhinavGiri45)
+  [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&logo=Instagram&logoColor=white)](https://instagram.com/abhinavgiri45)
+  [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:abhinavgiri370@gmail.com)
+
+  <p align="center">
+    <em>"Turning innovative ideas into scalable, real-world digital platforms."</em>
+  </p>
 
 </div>
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&height=3&section=header" alt="Animated Divider" width="100%" />
 
 ### 👨‍💻 About Me
 
-I am a passionate software engineer, founder, and builder dedicated to crafting high-performance web applications, digital platforms, and developer tooling. 
+I am a passionate software engineer, founder, and builder dedicated to crafting high-performance web applications, digital platforms, and developer tooling.
 
 - 🚀 **Founder @ [PustakVerse](https://pustakverse.pages.dev/)**: Building a modern digital platform to make knowledge, curated books, and learning resources globally accessible.
 - 💻 **Founder @ [Giri Orbit](https://giri-orbit.pages.dev/)**: A complete cloud-free, privacy-first productivity suite featuring rich document authoring, kinetic presentation engines, and client-side PDF manipulation.
 - 🖥️ **Creator of [Giri OS](https://giri-os.pages.dev/)**: Working on an independent operating system with an original desktop environment, application ecosystem, software compatibility, and a vision for a complete computing platform.
 - 🛠️ **Engineering Focus**: Scalable distributed web systems, clean architecture, automated workflows, and modern UI engineering.
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&height=3&section=header" alt="Animated Divider" width="100%" />
 
 ### 🛠️ Tech Stack & Tooling
 
@@ -40,7 +45,7 @@ I am a passionate software engineer, founder, and builder dedicated to crafting 
 
 </div>
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&height=3&section=header" alt="Animated Divider" width="100%" />
 
 ### 📊 GitHub Activity & Metrics
 
@@ -51,6 +56,14 @@ I am a passionate software engineer, founder, and builder dedicated to crafting 
 
 <div align="center" style="margin-top: 15px;">
   <img src="https://streak-stats.demolab.com/?user=abhinavgiri45&theme=radical&hide_border=false" alt="GitHub Streak" width="97%" />
+</div>
+
+<div align="center" style="margin-top: 15px;">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-contribution-grid-snake.svg" />
+    <img alt="Animated Contribution Snake" src="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-contribution-grid-snake.svg" width="97%" />
+  </picture>
 </div>
 
 ---
@@ -65,4 +78,6 @@ I am a passionate software engineer, founder, and builder dedicated to crafting 
 
 <div align="center">
   <img src="https://komarev.com/ghpvc/?username=abhinavgiri45&label=PROFILE+VIEWS&color=0e75b6&style=flat-square" alt="Profile Views" />
+  <br /><br />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:181717,50:6d28d9,100:d97706&height=110&section=footer&animation=twinkling" alt="Animated Footer Wave" width="100%" />
 </div>
