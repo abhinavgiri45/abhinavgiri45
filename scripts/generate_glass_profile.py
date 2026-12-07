@@ -982,8 +982,10 @@ def build_footer_svg() -> str:
   </g>
   <rect x="12" y="8" width="1176" height="112" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
-  <text x="600" y="54" text-anchor="middle" fill="url(#auroraText)" font-size="20" font-weight="700" class="font-sans">Thanks for stopping by — feel free to explore the repos or say hello.</text>
-  <text x="600" y="84" text-anchor="middle" fill="#94A3B8" font-size="12.5" font-weight="500" letter-spacing="1.2" class="font-mono">ABHINAV GIRI · @ABHINAVGIRI45 · INDIA</text>
+  <text x="600" y="54" text-anchor="middle" fill="url(#auroraText)" font-size="20" font-weight="700" class="font-sans">Open to building, collaborating, and shipping new ideas.</text>
+  <text x="600" y="84" text-anchor="middle" fill="#94A3B8" font-size="12.5" font-weight="500" letter-spacing="1.2" class="font-mono">ABHINAV GIRI · @ABHINAVGIRI45 · GITHUB DEVELOPER PROGRAM</text>
+  <circle class="twinkle-1" cx="140" cy="40" r="2.2" fill="#38BDF8"/>
+  <circle class="twinkle-2" cx="1060" cy="42" r="2.2" fill="#C084FC"/>
 </svg>"""
 
 
@@ -1053,7 +1055,7 @@ def main() -> None:
         "focus-areas-glass.svg": build_focus_areas_svg(),
         "github-stats-glass.svg": build_github_stats_svg(m),
         "github-activity-glass.svg": build_activity_svg(m),
-        "footer-glass.svg": build_footer_svg(),
+        "footer-banner.svg": build_footer_svg(),
     }
 
     for fname, content in outputs.items():

@@ -44,6 +44,6 @@
 
 <br/><br/>
 
-<img src="./assets/footer-glass.svg" alt="Footer" width="100%" />
+<img src="./assets/footer-banner.svg" alt="Footer" width="100%" />
 
 </div>
