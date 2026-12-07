@@ -192,6 +192,7 @@ def compute_metrics(raw: dict) -> dict:
         "peak_date": peak_date,
         "languages": languages,
         "recent_days": days[-42:],
+        "recent_weeks": cal["weeks"][-18:],
         "rank": rank,
         "rank_pct": rank_pct,
         "updated_at": datetime.now(timezone.utc).strftime("%b %d, %Y · %H:%M UTC"),
@@ -272,7 +273,7 @@ SHARED_DEFS = """
     </radialGradient>
 
     <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feGaussianBlur stdDeviation="6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -286,27 +287,27 @@ SHARED_STYLES = """
 
     @keyframes floatSlow {
       0%, 100% { transform: translate(0px, 0px) scale(1); }
-      33% { transform: translate(24px, -18px) scale(1.06); }
-      66% { transform: translate(-20px, 16px) scale(0.95); }
+      33% { transform: translate(22px, -16px) scale(1.05); }
+      66% { transform: translate(-18px, 14px) scale(0.96); }
     }
     @keyframes floatReverse {
       0%, 100% { transform: translate(0px, 0px) scale(1); }
-      50% { transform: translate(-28px, 20px) scale(1.08); }
+      50% { transform: translate(-24px, 18px) scale(1.06); }
     }
     @keyframes bob {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+      50% { transform: translateY(-5px); }
     }
     @keyframes bobAlt {
-      0%, 100% { transform: translateY(-4px); }
-      50% { transform: translateY(5px); }
+      0%, 100% { transform: translateY(-3px); }
+      50% { transform: translateY(4px); }
     }
     @keyframes eqBar1 {
       0%, 100% { transform: scaleY(0.45); }
-      50% { transform: scaleY(1.15); }
+      50% { transform: scaleY(1.1); }
     }
     @keyframes eqBar2 {
-      0%, 100% { transform: scaleY(1.1); }
+      0%, 100% { transform: scaleY(1.05); }
       50% { transform: scaleY(0.4); }
     }
     @keyframes shimmerSweep {
@@ -318,11 +319,11 @@ SHARED_STYLES = """
       100% { stroke-dashoffset: 0; }
     }
     @keyframes pulseGlow {
-      0%, 100% { opacity: 0.35; transform: scale(0.95); }
-      50% { opacity: 1; transform: scale(1.1); }
+      0%, 100% { opacity: 0.4; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
     }
     @keyframes twinkle {
-      0%, 100% { opacity: 0.2; }
+      0%, 100% { opacity: 0.25; }
       50% { opacity: 0.95; }
     }
     @keyframes spinSlow {
@@ -347,7 +348,7 @@ SHARED_STYLES = """
     }
     @keyframes shardDrift {
       0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-      50% { transform: translate(14px, -18px) rotate(12deg); }
+      50% { transform: translate(10px, -12px) rotate(10deg); }
     }
     @keyframes roleFade1 {
       0%, 28% { opacity: 1; transform: translateY(0px); }
@@ -368,7 +369,7 @@ SHARED_STYLES = """
     .orb-2 { animation: floatReverse 15s ease-in-out infinite; }
     .orb-3 { animation: floatSlow 18s ease-in-out infinite 2s; }
     .shimmer { animation: shimmerSweep 5.8s ease-in-out infinite; }
-    .comet { stroke-dasharray: 160 3040; animation: borderComet 7s linear infinite; }
+    .comet { stroke-dasharray: 150 3050; animation: borderComet 7.5s linear infinite; }
     .pulse { animation: pulseGlow 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .twinkle-1 { animation: twinkle 2.8s ease-in-out infinite; }
     .twinkle-2 { animation: twinkle 3.6s ease-in-out infinite 1.1s; }
@@ -409,10 +410,6 @@ def build_hero_svg(m: dict) -> str:
     <circle class="orb-3" cx="620" cy="350" r="200" fill="url(#orbPink)"/>
     <circle class="orb-1" cx="1050" cy="70" r="160" fill="url(#orbEmerald)"/>
 
-    <!-- Floating Glass Prisms -->
-    <rect class="shard" x="780" y="45" width="44" height="44" rx="10" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1" transform="rotate(18 802 67)"/>
-    <rect class="shard" x="835" y="295" width="32" height="32" rx="8" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1" transform="rotate(-22 851 311)"/>
-
     <!-- Subtle perspective grid -->
     <g opacity="0.06" stroke="#E2E8F0" stroke-width="1">
       <line x1="0" y1="80" x2="1200" y2="80"/>
@@ -433,26 +430,25 @@ def build_hero_svg(m: dict) -> str:
       <rect class="shimmer" x="0" y="0" width="240" height="430" fill="url(#shimmerBeam)"/>
     </g>
     <rect x="20" y="20" width="1160" height="360" rx="28" stroke="url(#glassBorder)" stroke-width="1.5"/>
-    <!-- Animated Border Comet -->
     <rect class="comet" x="20" y="20" width="1160" height="360" rx="28" stroke="#38BDF8" stroke-width="2.2" filter="url(#softGlow)"/>
 
     <!-- Live Status Glass Pill -->
     <g transform="translate(64, 58)">
-      <rect width="330" height="34" rx="17" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
-      <circle class="pulse" cx="20" cy="17" r="5.5" fill="#34D399" filter="url(#softGlow)"/>
-      <circle cx="20" cy="17" r="3" fill="#A7F3D0"/>
-      <text x="36" y="21.5" fill="#E2E8F0" font-size="11.5" font-weight="600" letter-spacing="1.4" class="font-mono">BUILDING SYSTEMS · AI · PRODUCTS</text>
+      <rect width="290" height="34" rx="17" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+      <circle class="pulse" cx="20" cy="17" r="5" fill="#34D399" filter="url(#softGlow)"/>
+      <circle cx="20" cy="17" r="2.8" fill="#A7F3D0"/>
+      <text x="36" y="21.5" fill="#E2E8F0" font-size="11.5" font-weight="600" letter-spacing="1.1" class="font-mono">@ABHINAVGIRI45 · INDIA</text>
     </g>
 
     <!-- Main Hero Name -->
-    <text x="64" y="168" fill="url(#auroraText)" font-size="68" font-weight="800" letter-spacing="-1.5" class="font-sans">Abhinav Giri</text>
+    <text x="64" y="166" fill="url(#auroraText)" font-size="68" font-weight="800" letter-spacing="-1.5" class="font-sans">Abhinav Giri</text>
 
     <!-- Animated Cycling Role Subtitle -->
     <g transform="translate(64, 186)">
       <text x="0" y="24" fill="#38BDF8" font-size="20" font-weight="700" class="font-mono">❯</text>
-      <text x="26" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-1">Full-Stack Engineer &amp; Product Architect</text>
-      <text x="26" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-2">Creator of Giri OS, Giri Orbit &amp; PustakVerse</text>
-      <text x="26" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-3">GitHub Developer Program · Open-Source Builder</text>
+      <text x="26" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-1">Software Engineer &amp; Product Builder</text>
+      <text x="26" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-2">Building Giri OS, Giri Orbit &amp; PustakVerse</text>
+      <text x="26" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-3">GitHub Developer Program Member</text>
     </g>
 
     <!-- Floating Glass Metric Pills -->
@@ -461,7 +457,7 @@ def build_hero_svg(m: dict) -> str:
         <rect x="0" y="0" width="178" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
         <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#38BDF8"/>
         <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">CONTRIBUTIONS</text>
-        <text x="18" y="54" fill="#38BDF8" font-size="23" font-weight="800" class="font-sans">{m['total_contributions']:,}+</text>
+        <text x="18" y="54" fill="#38BDF8" font-size="23" font-weight="800" class="font-sans">{m['total_contributions']:,}</text>
       </g>
       <g class="bob-2" transform="translate(194, 0)">
         <rect x="0" y="0" width="166" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
@@ -472,18 +468,18 @@ def build_hero_svg(m: dict) -> str:
       <g class="bob-3" transform="translate(376, 0)">
         <rect x="0" y="0" width="174" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
         <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#34D399"/>
-        <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">PEAK VELOCITY</text>
-        <text x="18" y="54" fill="#34D399" font-size="23" font-weight="800" class="font-sans">{m['peak_count']} / day</text>
+        <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">BEST DAY</text>
+        <text x="18" y="54" fill="#34D399" font-size="23" font-weight="800" class="font-sans">{m['peak_count']} commits</text>
       </g>
       <g class="bob-4" transform="translate(566, 0)">
         <rect x="0" y="0" width="166" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
         <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#F472B6"/>
-        <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">DEV RANK</text>
-        <text x="18" y="54" fill="#F472B6" font-size="23" font-weight="800" class="font-sans">Tier {m['rank']}</text>
+        <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">TOTAL STARS</text>
+        <text x="18" y="54" fill="#F472B6" font-size="23" font-weight="800" class="font-sans">{m['total_stars']} ★</text>
       </g>
     </g>
 
-    <!-- Right Orbital Glass Prism Emblem -->
+    <!-- Right Orbital Glass Prism Emblem (placed cleanly at x=995, r=116 => left edge 879) -->
     <g transform="translate(995, 200)">
       <circle cx="0" cy="0" r="116" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
       <g class="spin-cw">
@@ -499,11 +495,11 @@ def build_hero_svg(m: dict) -> str:
       <text x="0" y="11" text-anchor="middle" fill="url(#auroraText)" font-size="32" font-weight="800" class="font-sans">AG</text>
     </g>
 
-    <!-- Twinkling Stars -->
-    <circle class="twinkle-1" cx="850" cy="64" r="2.5" fill="#38BDF8"/>
-    <circle class="twinkle-2" cx="1136" cy="135" r="2.2" fill="#F472B6"/>
-    <circle class="twinkle-3" cx="885" cy="342" r="2.5" fill="#34D399"/>
-    <circle class="twinkle-1" cx="760" cy="180" r="2" fill="#C084FC"/>
+    <!-- Twinkling Stars (well clear of text & cards) -->
+    <circle class="twinkle-1" cx="838" cy="58" r="2.5" fill="#38BDF8"/>
+    <circle class="twinkle-2" cx="1142" cy="128" r="2.2" fill="#F472B6"/>
+    <circle class="twinkle-3" cx="842" cy="346" r="2.5" fill="#34D399"/>
+    <circle class="twinkle-1" cx="760" cy="145" r="2" fill="#C084FC"/>
   </g>
 </svg>"""
 
@@ -523,39 +519,53 @@ def build_pill_svg(label: str, dot_color: str, width: int = 186) -> str:
   <rect x="2" y="2" width="{width - 4}" height="42" rx="21" stroke="url(#glassBorder)" stroke-width="1.3"/>
   <circle class="pulse" cx="24" cy="23" r="5" fill="{dot_color}" filter="url(#softGlow)"/>
   <circle cx="24" cy="23" r="2.5" fill="#FFFFFF" opacity="0.9"/>
-  <text x="{(width + 18) / 2:.1f}" y="27.5" text-anchor="middle" fill="#F1F5F9" font-size="13.5" font-weight="700" letter-spacing="0.4" class="font-sans">{escape(label)}</text>
+  <text x="{(width + 18) / 2:.1f}" y="27.5" text-anchor="middle" fill="#F1F5F9" font-size="13.5" font-weight="700" letter-spacing="0.3" class="font-sans">{escape(label)}</text>
 </svg>"""
 
 
 def build_about_svg() -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" fill="none">
   <defs>
     {SHARED_DEFS}
-    <clipPath id="aboutClip"><rect x="12" y="10" width="1176" height="150" rx="24"/></clipPath>
+    <clipPath id="aboutClip"><rect x="12" y="10" width="1176" height="220" rx="24"/></clipPath>
   </defs>
   <style>{SHARED_STYLES}</style>
-  <rect width="1200" height="170" rx="26" fill="url(#obsidianBg)"/>
-  <circle class="orb-1" cx="240" cy="85" r="150" fill="url(#orbViolet)"/>
-  <circle class="orb-2" cx="980" cy="85" r="150" fill="url(#orbCyan)"/>
+  <rect width="1200" height="240" rx="26" fill="url(#obsidianBg)"/>
+  <circle class="orb-1" cx="220" cy="120" r="170" fill="url(#orbViolet)"/>
+  <circle class="orb-2" cx="980" cy="120" r="170" fill="url(#orbCyan)"/>
 
   <g clip-path="url(#aboutClip)">
-    <rect x="12" y="10" width="1176" height="150" rx="24" fill="url(#glassSurface)"/>
-    <rect class="shimmer" x="0" y="0" width="220" height="180" fill="url(#shimmerBeam)"/>
+    <rect x="12" y="10" width="1176" height="220" rx="24" fill="url(#glassSurface)"/>
+    <rect class="shimmer" x="0" y="0" width="220" height="250" fill="url(#shimmerBeam)"/>
   </g>
-  <rect x="12" y="10" width="1176" height="150" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
-  <rect class="comet" x="12" y="10" width="1176" height="150" rx="24" stroke="#C084FC" stroke-width="2" filter="url(#softGlow)"/>
+  <rect x="12" y="10" width="1176" height="220" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+  <rect class="comet" x="12" y="10" width="1176" height="220" rx="24" stroke="#C084FC" stroke-width="2" filter="url(#softGlow)"/>
 
-  <text x="48" y="48" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="2" class="font-mono">ABOUT // PHILOSOPHY</text>
-  <text x="48" y="86" fill="#F8FAFC" font-size="22.5" font-weight="700" class="font-sans">I build independent systems, cloud-free workspaces &amp; human-centric AI.</text>
-  <text x="48" y="118" fill="#94A3B8" font-size="15.5" font-weight="400" class="font-sans">From custom Linux-based OS architecture and native Win32 C++ suites to modern web &amp; Android experiences.</text>
+  <!-- Left Column: About Me -->
+  <text x="48" y="48" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="1.6" class="font-mono">ABOUT ME</text>
+  <text x="48" y="84" fill="#F8FAFC" font-size="22" font-weight="700" class="font-sans">I like building useful software from scratch.</text>
+  <text x="48" y="118" fill="#CBD5E1" font-size="15" font-weight="400" class="font-sans">Most of my time goes into desktop tools, Linux OS experiments,</text>
+  <text x="48" y="142" fill="#CBD5E1" font-size="15" font-weight="400" class="font-sans">Android apps, and fast web interfaces that work offline-first.</text>
+  <text x="48" y="180" fill="#94A3B8" font-size="13.5" font-weight="500" class="font-mono">Currently exploring: Win32 C++ · QML/CMake · Custom Linux ISO · AI Tools</text>
 
-  <!-- Animated Equalizer Bars -->
-  <g transform="translate(1068, 52)">
-    <rect class="eq-1" x="0" y="10" width="9" height="44" rx="4.5" fill="#38BDF8" opacity="0.9"/>
-    <rect class="eq-2" x="15" y="10" width="9" height="44" rx="4.5" fill="#818CF8" opacity="0.95"/>
-    <rect class="eq-3" x="30" y="10" width="9" height="44" rx="4.5" fill="#C084FC" opacity="0.9"/>
-    <rect class="eq-4" x="45" y="10" width="9" height="44" rx="4.5" fill="#34D399" opacity="0.95"/>
-    <rect class="eq-5" x="60" y="10" width="9" height="44" rx="4.5" fill="#F472B6" opacity="0.9"/>
+  <!-- Divider -->
+  <line x1="650" y1="36" x2="650" y2="204" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- Right Column: Current Focus -->
+  <text x="684" y="48" fill="#C084FC" font-size="12" font-weight="700" letter-spacing="1.6" class="font-mono">CURRENTLY WORKING ON</text>
+
+  <g transform="translate(684, 68)">
+    <rect width="468" height="36" rx="10" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <circle class="pulse" cx="20" cy="18" r="4" fill="#38BDF8"/>
+    <text x="36" y="23" fill="#E2E8F0" font-size="13.5" font-weight="600" class="font-sans">Giri OS — Custom Linux-based desktop OS</text>
+
+    <rect y="46" width="468" height="36" rx="10" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <circle class="pulse" cx="20" cy="64" r="4" fill="#C084FC"/>
+    <text x="36" y="69" fill="#E2E8F0" font-size="13.5" font-weight="600" class="font-sans">Giri Orbit — Offline C++ &amp; Web office suite</text>
+
+    <rect y="92" width="468" height="36" rx="10" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <circle class="pulse" cx="20" cy="110" r="4" fill="#34D399"/>
+    <text x="36" y="115" fill="#E2E8F0" font-size="13.5" font-weight="600" class="font-sans">JATAYU — Open-source Indian navigation stack</text>
   </g>
 </svg>"""
 
@@ -602,17 +612,15 @@ def build_project_card_svg(
   <rect x="6" y="6" width="{width - 12}" height="{height - 12}" rx="22" stroke="url(#glassBorder)" stroke-width="1.4"/>
   <rect class="comet" x="6" y="6" width="{width - 12}" height="{height - 12}" rx="22" stroke="{accent}" stroke-width="1.8" filter="url(#softGlow)"/>
 
-  <!-- Status Pill -->
   <circle class="pulse" cx="42" cy="38" r="4.5" fill="{accent}" filter="url(#softGlow)"/>
-  <text x="56" y="42" fill="{accent}" font-size="11.5" font-weight="700" letter-spacing="1.5" class="font-mono">{escape(tag)}</text>
+  <text x="56" y="42" fill="{accent}" font-size="11.5" font-weight="700" letter-spacing="1.4" class="font-mono">{escape(tag)}</text>
 
-  <!-- Arrow Indicator -->
   <g transform="translate({width - 56}, 26)" opacity="0.9">
     <rect width="30" height="30" rx="10" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
     <text x="15" y="20" text-anchor="middle" fill="#F8FAFC" font-size="14" font-weight="700" class="font-sans">↗</text>
   </g>
 
-  <text x="36" y="84" fill="#FFFFFF" font-size="27" font-weight="800" class="font-sans">{escape(title)}</text>
+  <text x="36" y="84" fill="#FFFFFF" font-size="26" font-weight="800" class="font-sans">{escape(title)}</text>
   <text x="36" y="114" fill="#CBD5E1" font-size="14.5" font-weight="400" class="font-sans">{escape(desc1)}</text>
   <text x="36" y="137" fill="#94A3B8" font-size="13.5" font-weight="400" class="font-sans">{escape(desc2)}</text>
 
@@ -622,14 +630,18 @@ def build_project_card_svg(
 
 def build_tech_stack_svg() -> str:
     items = [
-        ("Python", "#38BDF8", "Systems &amp; AI"),
-        ("TypeScript", "#60A5FA", "Web &amp; Apps"),
+        ("Python", "#38BDF8", "Scripting &amp; OS"),
+        ("TypeScript", "#60A5FA", "Web Apps"),
         ("JavaScript", "#FBBF24", "Full-Stack"),
-        ("C++", "#F472B6", "Native Win32"),
+        ("C++", "#F472B6", "Win32 Desktop"),
         ("Kotlin", "#A855F7", "Android APK"),
-        ("HTML / CSS", "#FB7185", "Glass UI"),
-        ("Shell / Linux", "#34D399", "OS &amp; Infra"),
-        ("QML / CMake", "#2DD4BF", "Cross-Plat"),
+        ("HTML / CSS", "#FB7185", "UI &amp; Layout"),
+        ("Shell / Linux", "#34D399", "System &amp; CLI"),
+        ("QML / CMake", "#2DD4BF", "Cross-Platform"),
+        ("Git &amp; Actions", "#F97316", "Automation"),
+        ("Cloudflare", "#38BDF8", "Pages &amp; Edge"),
+        ("Win32 API", "#C084FC", "Native Windows"),
+        ("Android SDK", "#34D399", "Mobile Builds"),
     ]
     tiles = []
     for idx, (name, color, sub) in enumerate(items):
@@ -649,36 +661,100 @@ def build_tech_stack_svg() -> str:
             f'</g></g>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="264" viewBox="0 0 1200 264" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="348" viewBox="0 0 1200 348" fill="none">
   <defs>
     {SHARED_DEFS}
-    <clipPath id="techClip"><rect x="12" y="10" width="1176" height="244" rx="24"/></clipPath>
+    <clipPath id="techClip"><rect x="12" y="10" width="1176" height="328" rx="24"/></clipPath>
   </defs>
   <style>{SHARED_STYLES}</style>
-  <rect width="1200" height="264" rx="26" fill="url(#obsidianBg)"/>
-  <circle class="orb-1" cx="180" cy="130" r="180" fill="url(#orbCyan)"/>
-  <circle class="orb-2" cx="1020" cy="120" r="190" fill="url(#orbEmerald)"/>
+  <rect width="1200" height="348" rx="26" fill="url(#obsidianBg)"/>
+  <circle class="orb-1" cx="180" cy="160" r="190" fill="url(#orbCyan)"/>
+  <circle class="orb-2" cx="1020" cy="180" r="200" fill="url(#orbEmerald)"/>
 
   <g clip-path="url(#techClip)">
-    <rect x="12" y="10" width="1176" height="244" rx="24" fill="url(#glassSurface)"/>
-    <rect class="shimmer" x="0" y="0" width="220" height="280" fill="url(#shimmerBeam)"/>
+    <rect x="12" y="10" width="1176" height="328" rx="24" fill="url(#glassSurface)"/>
+    <rect class="shimmer" x="0" y="0" width="220" height="360" fill="url(#shimmerBeam)"/>
   </g>
-  <rect x="12" y="10" width="1176" height="244" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+  <rect x="12" y="10" width="1176" height="328" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
-  <text x="36" y="48" fill="#C084FC" font-size="12" font-weight="700" letter-spacing="2" class="font-mono">GLASS DOCK // CORE STACK &amp; TOOLING</text>
+  <text x="36" y="48" fill="#C084FC" font-size="12" font-weight="700" letter-spacing="1.6" class="font-mono">LANGUAGES, TOOLS &amp; PLATFORMS</text>
   {''.join(tiles)}
 </svg>"""
 
 
+def build_focus_areas_svg() -> str:
+    cols = [
+        (
+            "SYSTEMS &amp; OS",
+            "#38BDF8",
+            "Giri OS &amp; Shell Tooling",
+            "Building custom Linux-based",
+            "environments, CLI utilities,",
+            "and Python system scripts.",
+        ),
+        (
+            "NATIVE &amp; MOBILE",
+            "#C084FC",
+            "Win32 C++ &amp; Kotlin APKs",
+            "Writing fast, zero-bloat",
+            "desktop office apps and",
+            "native Android companions.",
+        ),
+        (
+            "WEB &amp; NAVIGATION",
+            "#34D399",
+            "Pages, Mapping &amp; AI",
+            "Shipping offline-first web",
+            "suites, Indian navigation",
+            "tools, and Girionix AI.",
+        ),
+    ]
+    blocks = []
+    for idx, (tag, col, heading, l1, l2, l3) in enumerate(cols):
+        x = 36 + idx * 382
+        blocks.append(
+            f'<g transform="translate({x}, 68)" class="bob-{(idx % 3) + 1}">'
+            f'<rect width="364" height="148" rx="18" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>'
+            f'<rect x="20" y="0" width="68" height="2.5" rx="1.25" fill="{col}"/>'
+            f'<circle class="pulse" cx="28" cy="30" r="4.5" fill="{col}"/>'
+            f'<text x="42" y="34" fill="{col}" font-size="11.5" font-weight="700" letter-spacing="1.4" class="font-mono">{tag}</text>'
+            f'<text x="20" y="64" fill="#F8FAFC" font-size="18.5" font-weight="700" class="font-sans">{heading}</text>'
+            f'<text x="20" y="92" fill="#CBD5E1" font-size="13.5" font-weight="400" class="font-sans">{l1}</text>'
+            f'<text x="20" y="112" fill="#CBD5E1" font-size="13.5" font-weight="400" class="font-sans">{l2}</text>'
+            f'<text x="20" y="132" fill="#94A3B8" font-size="13.5" font-weight="400" class="font-sans">{l3}</text>'
+            f'</g>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="246" viewBox="0 0 1200 246" fill="none">
+  <defs>
+    {SHARED_DEFS}
+    <clipPath id="focusClip"><rect x="12" y="10" width="1176" height="226" rx="24"/></clipPath>
+  </defs>
+  <style>{SHARED_STYLES}</style>
+  <rect width="1200" height="246" rx="26" fill="url(#obsidianBg)"/>
+  <circle class="orb-1" cx="300" cy="120" r="180" fill="url(#orbViolet)"/>
+  <circle class="orb-2" cx="920" cy="130" r="180" fill="url(#orbCyan)"/>
+
+  <g clip-path="url(#focusClip)">
+    <rect x="12" y="10" width="1176" height="226" rx="24" fill="url(#glassSurface)"/>
+    <rect class="shimmer" x="0" y="0" width="220" height="260" fill="url(#shimmerBeam)"/>
+  </g>
+  <rect x="12" y="10" width="1176" height="226" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+
+  <text x="36" y="46" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="1.6" class="font-mono">HOW I BUILD</text>
+  {''.join(blocks)}
+</svg>"""
+
+
 def build_github_stats_svg(m: dict) -> str:
-    radius = 52
+    radius = 50
     circ = 2 * math.pi * radius
     offset = circ * (1 - m["rank_pct"] / 100.0)
 
     lang_rows = []
     for idx, lang in enumerate(m["languages"][:6]):
         y = 78 + idx * 38
-        bar_w = max(24.0, (lang["pct"] / 100.0) * 502.0)
+        bar_w = max(24.0, (lang["pct"] / 100.0) * 498.0)
         delay = idx * 0.14
         lang_rows.append(
             f'<text x="640" y="{y + 13}" fill="#E2E8F0" font-size="13.5" font-weight="600" class="font-sans">{escape(lang["name"])}</text>'
@@ -686,7 +762,7 @@ def build_github_stats_svg(m: dict) -> str:
             f'<rect x="640" y="{y + 20}" width="502" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.08"/>'
             f'<g style="transform-origin: 640px {y + 24.5}px; animation: barGrow 1.2s ease-out {delay:.2f}s both;">'
             f'<rect x="640" y="{y + 20}" width="{bar_w:.1f}" height="9" rx="4.5" fill="{lang["color"]}" opacity="0.95"/>'
-            f'<circle class="pulse" cx="{640 + bar_w:.1f}" cy="{y + 24.5}" r="4.5" fill="{lang["color"]}" filter="url(#softGlow)"/>'
+            f'<circle class="pulse" cx="{640 + bar_w:.1f}" cy="{y + 24.5}" r="4" fill="{lang["color"]}" filter="url(#softGlow)"/>'
             f'</g>'
         )
 
@@ -708,42 +784,42 @@ def build_github_stats_svg(m: dict) -> str:
   <circle class="orb-1" cx="220" cy="170" r="190" fill="url(#orbCyan)"/>
   <circle class="orb-2" cx="950" cy="140" r="200" fill="url(#orbViolet)"/>
 
-  <!-- Left Glass Panel: Telemetry -->
+  <!-- Left Glass Panel -->
   <g clip-path="url(#statsLeft)">
     <rect x="12" y="10" width="578" height="314" rx="24" fill="url(#glassSurface)"/>
     <rect class="shimmer" x="0" y="0" width="200" height="340" fill="url(#shimmerBeam)"/>
   </g>
   <rect x="12" y="10" width="578" height="314" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
-  <text x="42" y="46" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="2" class="font-mono">LIVE TELEMETRY // @{escape(m['login'].upper())}</text>
+  <text x="42" y="46" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="1.6" class="font-mono">GITHUB STATS · @{escape(m['login'].upper())}</text>
 
+  <!-- Stat Rows: x=42..354, Ring center at x=474, r=78 (left edge 396 -> 42px gap!) -->
   <g transform="translate(42, 74)">
-    <rect width="318" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
-    <text x="16" y="28" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Total Contributions (12m)</text>
-    <text x="302" y="28" text-anchor="end" fill="#38BDF8" font-size="16" font-weight="700" class="font-mono">{m['total_contributions']:,}</text>
+    <rect width="312" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <text x="16" y="28" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Contributions (12m)</text>
+    <text x="296" y="28" text-anchor="end" fill="#38BDF8" font-size="16" font-weight="700" class="font-mono">{m['total_contributions']:,}</text>
 
-    <rect y="56" width="318" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <rect y="56" width="312" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
     <text x="16" y="84" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Total Commits</text>
-    <text x="302" y="84" text-anchor="end" fill="#C084FC" font-size="16" font-weight="700" class="font-mono">{m['total_commits']:,}</text>
+    <text x="296" y="84" text-anchor="end" fill="#C084FC" font-size="16" font-weight="700" class="font-mono">{m['total_commits']:,}</text>
 
-    <rect y="112" width="318" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <rect y="112" width="312" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
     <text x="16" y="140" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Public Repositories</text>
-    <text x="302" y="140" text-anchor="end" fill="#34D399" font-size="16" font-weight="700" class="font-mono">{m['total_repos']}</text>
+    <text x="296" y="140" text-anchor="end" fill="#34D399" font-size="16" font-weight="700" class="font-mono">{m['total_repos']}</text>
 
-    <rect y="168" width="318" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
-    <text x="16" y="196" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Stars Earned · Followers</text>
-    <text x="302" y="196" text-anchor="end" fill="#F472B6" font-size="16" font-weight="700" class="font-mono">{m['total_stars']} ★ · {m['followers']}</text>
+    <rect y="168" width="312" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <text x="16" y="196" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Stars · Followers</text>
+    <text x="296" y="196" text-anchor="end" fill="#F472B6" font-size="16" font-weight="700" class="font-mono">{m['total_stars']} ★ · {m['followers']}</text>
   </g>
 
-  <!-- Animated Rank Ring -->
-  <g transform="translate(476, 178)">
-    <circle cx="0" cy="0" r="80" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
-    <circle class="spin-cw" cx="0" cy="0" r="68" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="6 8"/>
+  <g transform="translate(474, 180)">
+    <circle cx="0" cy="0" r="78" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <circle class="spin-cw" cx="0" cy="0" r="66" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="6 8"/>
     <circle cx="0" cy="0" r="{radius}" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="10"/>
     <circle class="rank-ring" cx="0" cy="0" r="{radius}" stroke="url(#cyanViolet)" stroke-width="10" stroke-linecap="round"
             stroke-dasharray="{circ:.1f}" stroke-dashoffset="{offset:.1f}" transform="rotate(-90)"/>
-    <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="800" class="font-sans">{escape(m['rank'])}</text>
-    <text x="0" y="27" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-weight="600" letter-spacing="1.2" class="font-mono">RANK</text>
+    <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-size="27" font-weight="800" class="font-sans">{escape(m['rank'])}</text>
+    <text x="0" y="27" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-weight="600" letter-spacing="1.2" class="font-mono">SCORE</text>
   </g>
 
   <!-- Right Glass Panel: Top Languages -->
@@ -753,7 +829,7 @@ def build_github_stats_svg(m: dict) -> str:
   </g>
   <rect x="610" y="10" width="578" height="314" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
-  <text x="640" y="46" fill="#C084FC" font-size="12" font-weight="700" letter-spacing="2" class="font-mono">LANGUAGE MATRIX // BY CODEBASE</text>
+  <text x="640" y="46" fill="#C084FC" font-size="12" font-weight="700" letter-spacing="1.6" class="font-mono">TOP LANGUAGES ACROSS REPOS</text>
   {''.join(lang_rows)}
 </svg>"""
 
@@ -777,15 +853,47 @@ def build_activity_svg(m: dict) -> str:
     dots = []
     for i, ((x, y), (dt, cnt)) in enumerate(zip(pts, recent)):
         if cnt > 0 and (i % 2 == 0 or cnt >= 15):
-            r = 4.8 if cnt >= 20 else 3.4
+            r = 4.6 if cnt >= 20 else 3.2
             cls = f"twinkle-{(i % 3) + 1}"
             dots.append(f'<circle class="{cls}" cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#38BDF8" filter="url(#softGlow)"/>')
 
+    # 18-week mini glass heatmap at bottom
+    heatmap_cells = []
+    hx0, hy0 = 56, 336
+    cell_size = 14
+    gap = 4
+    # Center 18 weeks? 18 * 18 = 324px, let's do 36 weeks if available or stretch nicely:
+    # Actually let's place 18 weeks on the left and summary on the right, or 36 weeks across 1088px!
+    # Let's use 18 weeks with 56px spacing? No, 18 columns * 18px = 324px. Better: 36 weeks? We have 18 in recent_weeks, let's use 36? No, just 18 weeks looks super clean at 24px cell? Wait: 18*24 = 432.
+    # Let's keep height 438 and put 18 weeks on left (x=56..430) and Recent Highlights on right (x=470..1144)!
+    for w_idx, week in enumerate(m["recent_weeks"]):
+        for d_idx, day in enumerate(week["contributionDays"]):
+            cnt = day["contributionCount"]
+            cx = hx0 + w_idx * (cell_size + 5)
+            cy = hy0 + d_idx * (cell_size + 4)
+            if cnt == 0:
+                fill = "#FFFFFF"
+                op = "0.06"
+                cls = ""
+            elif cnt < 5:
+                fill = "#38BDF8"
+                op = "0.35"
+                cls = ""
+            elif cnt < 15:
+                fill = "#38BDF8"
+                op = "0.68"
+                cls = "twinkle-1"
+            else:
+                fill = "#C084FC"
+                op = "0.95"
+                cls = "twinkle-2"
+            heatmap_cells.append(f'<rect class="{cls}" x="{cx}" y="{cy}" width="{cell_size}" height="{cell_size}" rx="3.5" fill="{fill}" fill-opacity="{op}"/>')
+
     cards = [
-        ("CURRENT STREAK", f"{m['current_streak']} Days", "#38BDF8", "Active rhythm"),
+        ("CURRENT STREAK", f"{m['current_streak']} Days", "#38BDF8", "Active daily streak"),
         ("LONGEST STREAK", f"{m['longest_streak']} Days", "#C084FC", "Consecutive days"),
         ("ACTIVE DAYS", f"{m['active_days']} Days", "#34D399", "Past 12 months"),
-        ("PEAK OUTPUT", f"{m['peak_count']} Contribs", "#F472B6", m["peak_date"] or "Single day"),
+        ("PEAK DAY", f"{m['peak_count']} Contribs", "#F472B6", m["peak_date"] or "Single day"),
     ]
     card_svgs = []
     for idx, (label, val, col, sub) in enumerate(cards):
@@ -800,7 +908,7 @@ def build_activity_svg(m: dict) -> str:
             f'</g>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="334" viewBox="0 0 1200 334" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="482" viewBox="0 0 1200 482" fill="none">
   <defs>
     {SHARED_DEFS}
     <linearGradient id="waveArea" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -808,7 +916,7 @@ def build_activity_svg(m: dict) -> str:
       <stop offset="60%" stop-color="#8B5CF6" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.0"/>
     </linearGradient>
-    <clipPath id="actClip"><rect x="12" y="10" width="1176" height="314" rx="24"/></clipPath>
+    <clipPath id="actClip"><rect x="12" y="10" width="1176" height="462" rx="24"/></clipPath>
   </defs>
   <style>
     {SHARED_STYLES}
@@ -821,17 +929,17 @@ def build_activity_svg(m: dict) -> str:
       animation: flowDash 4s linear infinite;
     }}
   </style>
-  <rect width="1200" height="334" rx="26" fill="url(#obsidianBg)"/>
-  <circle class="orb-1" cx="300" cy="210" r="190" fill="url(#orbEmerald)"/>
-  <circle class="orb-2" cx="920" cy="200" r="200" fill="url(#orbPink)"/>
+  <rect width="1200" height="482" rx="26" fill="url(#obsidianBg)"/>
+  <circle class="orb-1" cx="300" cy="240" r="210" fill="url(#orbEmerald)"/>
+  <circle class="orb-2" cx="920" cy="260" r="220" fill="url(#orbPink)"/>
 
   <g clip-path="url(#actClip)">
-    <rect x="12" y="10" width="1176" height="314" rx="24" fill="url(#glassSurface)"/>
-    <rect class="shimmer" x="0" y="0" width="220" height="340" fill="url(#shimmerBeam)"/>
+    <rect x="12" y="10" width="1176" height="462" rx="24" fill="url(#glassSurface)"/>
+    <rect class="shimmer" x="0" y="0" width="220" height="490" fill="url(#shimmerBeam)"/>
   </g>
-  <rect x="12" y="10" width="1176" height="314" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+  <rect x="12" y="10" width="1176" height="462" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
-  <text x="36" y="40" fill="#34D399" font-size="12" font-weight="700" letter-spacing="2" class="font-mono">ACTIVITY WAVE &amp; STREAK TELEMETRY // LAST 42 DAYS</text>
+  <text x="36" y="40" fill="#34D399" font-size="12" font-weight="700" letter-spacing="1.6" class="font-mono">ACTIVITY &amp; STREAK METRICS · LAST 42 DAYS</text>
   <text x="1164" y="40" text-anchor="end" fill="#64748B" font-size="11" font-weight="500" class="font-mono">UPDATED {escape(m['updated_at'])}</text>
 
   {''.join(card_svgs)}
@@ -842,6 +950,16 @@ def build_activity_svg(m: dict) -> str:
   <path class="wave-line" d="{line_d}" stroke="url(#cyanViolet)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <path class="wave-flow" d="{line_d}" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.85" filter="url(#softGlow)"/>
   {''.join(dots)}
+
+  <!-- Bottom Heatmap & Breakdown -->
+  <rect x="36" y="316" width="388" height="142" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+  {''.join(heatmap_cells)}
+
+  <rect x="442" y="316" width="722" height="142" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+  <text x="470" y="348" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="1.4" class="font-mono">18-WEEK CONTRIBUTION HEATMAP &amp; SUMMARY</text>
+  <text x="470" y="382" fill="#E2E8F0" font-size="16" font-weight="600" class="font-sans">Consistent shipping across OS, desktop C++, mobile &amp; web repositories.</text>
+  <text x="470" y="414" fill="#94A3B8" font-size="13.5" font-weight="500" class="font-mono">Commits: {m['total_commits']:,}   ·   Issues: {m['total_issues']}   ·   PRs: {m['total_prs']}   ·   Public Repos: {m['total_repos']}</text>
+  <text x="470" y="438" fill="#64748B" font-size="12" font-weight="500" class="font-sans">Auto-refreshed every 6 hours via GitHub Actions.</text>
 </svg>"""
 
 
@@ -864,8 +982,8 @@ def build_footer_svg() -> str:
   </g>
   <rect x="12" y="8" width="1176" height="112" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
-  <text x="600" y="54" text-anchor="middle" fill="url(#auroraText)" font-size="21" font-weight="700" class="font-sans">Crafted in Liquid Glass · Let's build something extraordinary.</text>
-  <text x="600" y="84" text-anchor="middle" fill="#94A3B8" font-size="12.5" font-weight="500" letter-spacing="1.4" class="font-mono">ABHINAV GIRI · @ABHINAVGIRI45 · INDIA</text>
+  <text x="600" y="54" text-anchor="middle" fill="url(#auroraText)" font-size="20" font-weight="700" class="font-sans">Thanks for stopping by — feel free to explore the repos or say hello.</text>
+  <text x="600" y="84" text-anchor="middle" fill="#94A3B8" font-size="12.5" font-weight="500" letter-spacing="1.2" class="font-mono">ABHINAV GIRI · @ABHINAVGIRI45 · INDIA</text>
 </svg>"""
 
 
@@ -895,8 +1013,8 @@ def main() -> None:
         ),
         "project-giri-orbit.svg": build_project_card_svg(
             "Giri Orbit",
-            "CLOUD-FREE SUITE",
-            "Complete offline office suite &amp; native Win32 C++ apps.",
+            "OFFLINE SUITE",
+            "Cloud-free office suite &amp; native Win32 C++ apps.",
             "Drift Docs · Axis Sheets · Kinetic · Aegis PDF",
             ["C++", "JavaScript", "HTML/CSS", "Android"],
             "#C084FC",
@@ -904,8 +1022,8 @@ def main() -> None:
         ),
         "project-pustakverse.svg": build_project_card_svg(
             "PustakVerse",
-            "OPEN KNOWLEDGE",
-            "Books, discovery &amp; a calmer place to learn.",
+            "BOOKS &amp; LEARNING",
+            "Books, discovery &amp; a calmer place to read.",
             "Curated reading &amp; knowledge platform.",
             ["HTML", "JavaScript", "Python", "CSS"],
             "#34D399",
@@ -914,24 +1032,32 @@ def main() -> None:
         "project-jatayu.svg": build_project_card_svg(
             "JATAYU",
             "NAVIGATION TECH",
-            "Open-source Indian navigation &amp; mapping initiative.",
-            "Independent positioning using Indian infrastructure.",
+            "Open-source Indian navigation &amp; mapping project.",
+            "Independent positioning using Indian infra.",
             ["TypeScript", "C++", "QML", "CMake"],
             "#F472B6",
             "orbPink",
         ),
         "project-girionix.svg": build_project_card_svg(
-            "Abyntra / Girionix AI",
-            "MULTIMODAL AI WORKSPACE",
-            "Next-generation multimodal AI assistant, workspace &amp; native Android companion.",
-            "Built for fast local &amp; cloud AI workflows.",
-            ["Shell", "JavaScript", "Kotlin", "AI"],
+            "Girionix AI",
+            "AI ASSISTANT &amp; WORKSPACE",
+            "Multimodal AI assistant, local workspace tools &amp; native Android APK.",
+            "Built for fast everyday workflows.",
+            ["Shell", "JavaScript", "Kotlin", "HTML/CSS"],
             "#38BDF8",
             "orbCyan",
-            width=1180,
-            height=208,
+        ),
+        "project-vedic-city53.svg": build_project_card_svg(
+            "Vedic Dynamics &amp; City53",
+            "PYTHON &amp; WEB",
+            "Python experiments alongside a full-featured e-commerce site.",
+            "vedic-dynamics &amp; City53 repositories.",
+            ["Python", "HTML", "CSS", "JavaScript"],
+            "#C084FC",
+            "orbViolet",
         ),
         "tech-stack-glass.svg": build_tech_stack_svg(),
+        "focus-areas-glass.svg": build_focus_areas_svg(),
         "github-stats-glass.svg": build_github_stats_svg(m),
         "github-activity-glass.svg": build_activity_svg(m),
         "footer-glass.svg": build_footer_svg(),
