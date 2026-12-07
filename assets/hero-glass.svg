@@ -252,24 +252,24 @@
         <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">CONTRIBUTIONS</text>
         <text x="18" y="54" fill="#38BDF8" font-size="23" font-weight="800" class="font-sans">1,752</text>
       </g>
-      <g class="bob-2" transform="translate(194, 0)">
+      <g transform="translate(194, 0)"><g class="bob-2">
         <rect x="0" y="0" width="166" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
         <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#C084FC"/>
         <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">REPOSITORIES</text>
         <text x="18" y="54" fill="#C084FC" font-size="23" font-weight="800" class="font-sans">14 Public</text>
-      </g>
-      <g class="bob-3" transform="translate(376, 0)">
+      </g></g>
+      <g transform="translate(376, 0)"><g class="bob-3">
         <rect x="0" y="0" width="174" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
         <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#34D399"/>
         <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">BEST DAY</text>
         <text x="18" y="54" fill="#34D399" font-size="23" font-weight="800" class="font-sans">891 commits</text>
-      </g>
-      <g class="bob-4" transform="translate(566, 0)">
+      </g></g>
+      <g transform="translate(566, 0)"><g class="bob-4">
         <rect x="0" y="0" width="166" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
         <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#F472B6"/>
         <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">TOTAL STARS</text>
         <text x="18" y="54" fill="#F472B6" font-size="23" font-weight="800" class="font-sans">9 ★</text>
-      </g>
+      </g></g>
     </g>
 
     <!-- Right Orbital Glass Prism Emblem (placed cleanly at x=995, r=116 => left edge 879) -->

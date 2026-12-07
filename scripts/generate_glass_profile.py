@@ -459,24 +459,24 @@ def build_hero_svg(m: dict) -> str:
         <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">CONTRIBUTIONS</text>
         <text x="18" y="54" fill="#38BDF8" font-size="23" font-weight="800" class="font-sans">{m['total_contributions']:,}</text>
       </g>
-      <g class="bob-2" transform="translate(194, 0)">
+      <g transform="translate(194, 0)"><g class="bob-2">
         <rect x="0" y="0" width="166" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
         <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#C084FC"/>
         <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">REPOSITORIES</text>
         <text x="18" y="54" fill="#C084FC" font-size="23" font-weight="800" class="font-sans">{m['total_repos']} Public</text>
-      </g>
-      <g class="bob-3" transform="translate(376, 0)">
+      </g></g>
+      <g transform="translate(376, 0)"><g class="bob-3">
         <rect x="0" y="0" width="174" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
         <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#34D399"/>
         <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">BEST DAY</text>
         <text x="18" y="54" fill="#34D399" font-size="23" font-weight="800" class="font-sans">{m['peak_count']} commits</text>
-      </g>
-      <g class="bob-4" transform="translate(566, 0)">
+      </g></g>
+      <g transform="translate(566, 0)"><g class="bob-4">
         <rect x="0" y="0" width="166" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
         <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#F472B6"/>
         <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">TOTAL STARS</text>
         <text x="18" y="54" fill="#F472B6" font-size="23" font-weight="800" class="font-sans">{m['total_stars']} ★</text>
-      </g>
+      </g></g>
     </g>
 
     <!-- Right Orbital Glass Prism Emblem (placed cleanly at x=995, r=116 => left edge 879) -->
@@ -713,7 +713,7 @@ def build_focus_areas_svg() -> str:
     for idx, (tag, col, heading, l1, l2, l3) in enumerate(cols):
         x = 36 + idx * 382
         blocks.append(
-            f'<g transform="translate({x}, 68)" class="bob-{(idx % 3) + 1}">'
+            f'<g transform="translate({x}, 68)"><g class="bob-{(idx % 3) + 1}">'
             f'<rect width="364" height="148" rx="18" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>'
             f'<rect x="20" y="0" width="68" height="2.5" rx="1.25" fill="{col}"/>'
             f'<circle class="pulse" cx="28" cy="30" r="4.5" fill="{col}"/>'
@@ -722,7 +722,7 @@ def build_focus_areas_svg() -> str:
             f'<text x="20" y="92" fill="#CBD5E1" font-size="13.5" font-weight="400" class="font-sans">{l1}</text>'
             f'<text x="20" y="112" fill="#CBD5E1" font-size="13.5" font-weight="400" class="font-sans">{l2}</text>'
             f'<text x="20" y="132" fill="#94A3B8" font-size="13.5" font-weight="400" class="font-sans">{l3}</text>'
-            f'</g>'
+            f'</g></g>'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="246" viewBox="0 0 1200 246" fill="none">
@@ -816,8 +816,8 @@ def build_github_stats_svg(m: dict) -> str:
     <circle cx="0" cy="0" r="78" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
     <circle class="spin-cw" cx="0" cy="0" r="66" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="6 8"/>
     <circle cx="0" cy="0" r="{radius}" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="10"/>
-    <circle class="rank-ring" cx="0" cy="0" r="{radius}" stroke="url(#cyanViolet)" stroke-width="10" stroke-linecap="round"
-            stroke-dasharray="{circ:.1f}" stroke-dashoffset="{offset:.1f}" transform="rotate(-90)"/>
+    <g transform="rotate(-90)"><circle class="rank-ring" cx="0" cy="0" r="{radius}" stroke="url(#cyanViolet)" stroke-width="10" stroke-linecap="round"
+            stroke-dasharray="{circ:.1f}" stroke-dashoffset="{offset:.1f}"/></g>
     <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-size="27" font-weight="800" class="font-sans">{escape(m['rank'])}</text>
     <text x="0" y="27" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-weight="600" letter-spacing="1.2" class="font-mono">SCORE</text>
   </g>
@@ -899,13 +899,13 @@ def build_activity_svg(m: dict) -> str:
     for idx, (label, val, col, sub) in enumerate(cards):
         cx = 36 + idx * 284
         card_svgs.append(
-            f'<g transform="translate({cx}, 56)" class="bob-{(idx % 2) + 1}">'
+            f'<g transform="translate({cx}, 56)"><g class="bob-{(idx % 2) + 1}">'
             f'<rect width="268" height="86" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>'
             f'<rect x="18" y="0" width="54" height="2.5" rx="1.25" fill="{col}"/>'
             f'<text x="18" y="25" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1.2" class="font-mono">{label}</text>'
             f'<text x="18" y="54" fill="{col}" font-size="24" font-weight="800" class="font-sans">{escape(val)}</text>'
             f'<text x="18" y="74" fill="#64748B" font-size="11.5" font-weight="500" class="font-sans">{escape(sub)}</text>'
-            f'</g>'
+            f'</g></g>'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="482" viewBox="0 0 1200 482" fill="none">
