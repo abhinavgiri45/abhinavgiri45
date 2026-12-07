@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" fill="none">
+  <defs>
+    
+    <linearGradient id="obsidianBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#090D1F"/>
+      <stop offset="100%" stop-color="#040711"/>
+    </linearGradient>
+
+    <linearGradient id="glassSurface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <linearGradient id="glassSurfaceInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <linearGradient id="glassBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#A855F7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <linearGradient id="glassBorderSubtle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <linearGradient id="auroraText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="35%" stop-color="#38BDF8"/>
+      <stop offset="70%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+
+    <linearGradient id="cyanViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+
+    <linearGradient id="shimmerBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#0284C7" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#6D28D9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#6D28D9" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#059669" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.48"/>
+      <stop offset="60%" stop-color="#DB2777" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#DB2777" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="heroClip">
+      <rect x="20" y="20" width="1160" height="350" rx="28"/>
+    </clipPath>
+    <clipPath id="outerClip">
+      <rect x="0" y="0" width="1200" height="390" rx="32"/>
+    </clipPath>
+  </defs>
+  <style>
+    .font-sans { font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(22px, -16px) scale(1.05); }
+      66% { transform: translate(-18px, 14px) scale(0.96); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-26px, 18px) scale(1.07); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes bobAlt {
+      0%, 100% { transform: translateY(-3px); }
+      50% { transform: translateY(5px); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-450px) skewX(-20deg); }
+      45%, 100% { transform: translateX(1500px) skewX(-20deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes drawLine {
+      0% { stroke-dashoffset: 1800; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes barGrow {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    @keyframes roleFade1 {
+      0%, 28% { opacity: 1; transform: translateY(0px); }
+      33%, 95% { opacity: 0; transform: translateY(-8px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes roleFade2 {
+      0%, 30% { opacity: 0; transform: translateY(8px); }
+      35%, 61% { opacity: 1; transform: translateY(0px); }
+      66%, 100% { opacity: 0; transform: translateY(-8px); }
+    }
+    @keyframes roleFade3 {
+      0%, 63% { opacity: 0; transform: translateY(8px); }
+      68%, 94% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 0; transform: translateY(-8px); }
+    }
+    .orb-1 { animation: floatSlow 13s ease-in-out infinite; }
+    .orb-2 { animation: floatReverse 16s ease-in-out infinite; }
+    .orb-3 { animation: floatSlow 19s ease-in-out infinite 2s; }
+    .shimmer { animation: shimmerSweep 6.5s ease-in-out infinite; }
+    .pulse { animation: pulseGlow 2.4s ease-in-out infinite; }
+    .bob-1 { animation: bob 4.2s ease-in-out infinite; }
+    .bob-2 { animation: bobAlt 4.8s ease-in-out infinite; }
+    .spin-cw { animation: spinSlow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .spin-ccw { animation: spinReverse 18s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .role-1 { animation: roleFade1 9s ease-in-out infinite; }
+    .role-2 { animation: roleFade2 9s ease-in-out infinite; }
+    .role-3 { animation: roleFade3 9s ease-in-out infinite; }
+</style>
+
+  <g clip-path="url(#outerClip)">
+    <rect width="1200" height="390" rx="32" fill="url(#obsidianBg)"/>
+
+    <!-- Ambient Aurora Orbs -->
+    <circle class="orb-1" cx="190" cy="110" r="220" fill="url(#orbCyan)"/>
+    <circle class="orb-2" cx="980" cy="270" r="250" fill="url(#orbViolet)"/>
+    <circle class="orb-3" cx="620" cy="340" r="190" fill="url(#orbPink)"/>
+    <circle class="orb-1" cx="1050" cy="70" r="150" fill="url(#orbEmerald)"/>
+
+    <!-- Subtle perspective grid -->
+    <g opacity="0.07" stroke="#E2E8F0" stroke-width="1">
+      <line x1="0" y1="80" x2="1200" y2="80"/>
+      <line x1="0" y1="160" x2="1200" y2="160"/>
+      <line x1="0" y1="240" x2="1200" y2="240"/>
+      <line x1="0" y1="320" x2="1200" y2="320"/>
+      <line x1="200" y1="0" x2="200" y2="390"/>
+      <line x1="400" y1="0" x2="400" y2="390"/>
+      <line x1="600" y1="0" x2="600" y2="390"/>
+      <line x1="800" y1="0" x2="800" y2="390"/>
+      <line x1="1000" y1="0" x2="1000" y2="390"/>
+    </g>
+
+    <!-- Main Frosted Glass Container -->
+    <g clip-path="url(#heroClip)">
+      <rect x="20" y="20" width="1160" height="350" rx="28" fill="url(#glassSurface)"/>
+      <!-- Top Specular Rim -->
+      <path d="M48 21 H1152" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5"/>
+      <!-- Shimmer Beam -->
+      <rect class="shimmer" x="0" y="0" width="240" height="420" fill="url(#shimmerBeam)"/>
+    </g>
+    <rect x="20" y="20" width="1160" height="350" rx="28" stroke="url(#glassBorder)" stroke-width="1.6"/>
+
+    <!-- Live Status Glass Pill -->
+    <g transform="translate(64, 58)">
+      <rect width="318" height="34" rx="17" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+      <circle class="pulse" cx="20" cy="17" r="5" fill="#34D399" filter="url(#softGlow)"/>
+      <circle cx="20" cy="17" r="3" fill="#6EE7B7"/>
+      <text x="36" y="21.5" fill="#E2E8F0" font-size="11.5" font-weight="600" letter-spacing="1.4" class="font-mono">BUILDING SYSTEMS · AI · PRODUCTS</text>
+    </g>
+
+    <!-- Main Hero Name -->
+    <text x="64" y="168" fill="url(#auroraText)" font-size="66" font-weight="800" letter-spacing="-1.5" class="font-sans">Abhinav Giri</text>
+
+    <!-- Animated Cycling Role Subtitle -->
+    <g transform="translate(64, 184)">
+      <text x="0" y="24" fill="#38BDF8" font-size="20" font-weight="600" class="font-mono">❯</text>
+      <text x="24" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-1">Full-Stack Engineer &amp; Product Architect</text>
+      <text x="24" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-2">Creator of Giri OS, Giri Orbit &amp; PustakVerse</text>
+      <text x="24" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-3">GitHub Developer Program · Open-Source Builder</text>
+    </g>
+
+    <!-- Floating Glass Metric Pills -->
+    <g transform="translate(64, 258)">
+      <g class="bob-1">
+        <rect x="0" y="0" width="178" height="66" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
+        <text x="18" y="26" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">CONTRIBUTIONS</text>
+        <text x="18" y="51" fill="#38BDF8" font-size="22" font-weight="700" class="font-sans">1,752+</text>
+      </g>
+      <g class="bob-2" transform="translate(194, 0)">
+        <rect x="0" y="0" width="166" height="66" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
+        <text x="18" y="26" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">REPOSITORIES</text>
+        <text x="18" y="51" fill="#C084FC" font-size="22" font-weight="700" class="font-sans">14 Public</text>
+      </g>
+      <g class="bob-1" transform="translate(376, 0)">
+        <rect x="0" y="0" width="174" height="66" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
+        <text x="18" y="26" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">PEAK VELOCITY</text>
+        <text x="18" y="51" fill="#34D399" font-size="22" font-weight="700" class="font-sans">891 / day</text>
+      </g>
+      <g class="bob-2" transform="translate(566, 0)">
+        <rect x="0" y="0" width="166" height="66" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
+        <text x="18" y="26" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">DEV RANK</text>
+        <text x="18" y="51" fill="#F472B6" font-size="22" font-weight="700" class="font-sans">Tier S+</text>
+      </g>
+    </g>
+
+    <!-- Right Orbital Glass Prism Emblem -->
+    <g transform="translate(995, 195)">
+      <circle cx="0" cy="0" r="112" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+      <g class="spin-cw">
+        <circle cx="0" cy="0" r="92" stroke="url(#cyanViolet)" stroke-width="1.6" stroke-dasharray="14 10" opacity="0.8"/>
+        <circle cx="92" cy="0" r="5" fill="#38BDF8" filter="url(#softGlow)"/>
+        <circle cx="-92" cy="0" r="4" fill="#F472B6" filter="url(#softGlow)"/>
+      </g>
+      <g class="spin-ccw">
+        <circle cx="0" cy="0" r="66" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="6 8"/>
+        <circle cx="0" cy="-66" r="4.5" fill="#34D399" filter="url(#softGlow)"/>
+      </g>
+      <!-- Center Glass Monogram -->
+      <rect x="-36" y="-36" width="72" height="72" rx="20" fill="url(#glassSurface)" stroke="url(#glassBorder)" stroke-width="1.4"/>
+      <text x="0" y="10" text-anchor="middle" fill="url(#auroraText)" font-size="30" font-weight="800" class="font-sans">AG</text>
+    </g>
+
+    <!-- Floating Sparkles -->
+    <circle class="pulse" cx="840" cy="68" r="2.5" fill="#38BDF8"/>
+    <circle class="pulse" cx="1130" cy="140" r="2" fill="#F472B6"/>
+    <circle class="pulse" cx="880" cy="330" r="2.5" fill="#34D399"/>
+  </g>
+</svg>

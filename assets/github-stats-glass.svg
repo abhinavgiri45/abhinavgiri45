@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" fill="none">
+  <defs>
+    
+    <linearGradient id="obsidianBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#090D1F"/>
+      <stop offset="100%" stop-color="#040711"/>
+    </linearGradient>
+
+    <linearGradient id="glassSurface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <linearGradient id="glassSurfaceInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <linearGradient id="glassBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#A855F7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <linearGradient id="glassBorderSubtle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <linearGradient id="auroraText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="35%" stop-color="#38BDF8"/>
+      <stop offset="70%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+
+    <linearGradient id="cyanViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+
+    <linearGradient id="shimmerBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#0284C7" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#6D28D9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#6D28D9" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#059669" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.48"/>
+      <stop offset="60%" stop-color="#DB2777" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#DB2777" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="statsLeft"><rect x="12" y="10" width="578" height="310" rx="24"/></clipPath>
+    <clipPath id="statsRight"><rect x="610" y="10" width="578" height="310" rx="24"/></clipPath>
+  </defs>
+  <style>
+    
+    .font-sans { font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(22px, -16px) scale(1.05); }
+      66% { transform: translate(-18px, 14px) scale(0.96); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-26px, 18px) scale(1.07); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes bobAlt {
+      0%, 100% { transform: translateY(-3px); }
+      50% { transform: translateY(5px); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-450px) skewX(-20deg); }
+      45%, 100% { transform: translateX(1500px) skewX(-20deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes drawLine {
+      0% { stroke-dashoffset: 1800; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes barGrow {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    @keyframes roleFade1 {
+      0%, 28% { opacity: 1; transform: translateY(0px); }
+      33%, 95% { opacity: 0; transform: translateY(-8px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes roleFade2 {
+      0%, 30% { opacity: 0; transform: translateY(8px); }
+      35%, 61% { opacity: 1; transform: translateY(0px); }
+      66%, 100% { opacity: 0; transform: translateY(-8px); }
+    }
+    @keyframes roleFade3 {
+      0%, 63% { opacity: 0; transform: translateY(8px); }
+      68%, 94% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 0; transform: translateY(-8px); }
+    }
+    .orb-1 { animation: floatSlow 13s ease-in-out infinite; }
+    .orb-2 { animation: floatReverse 16s ease-in-out infinite; }
+    .orb-3 { animation: floatSlow 19s ease-in-out infinite 2s; }
+    .shimmer { animation: shimmerSweep 6.5s ease-in-out infinite; }
+    .pulse { animation: pulseGlow 2.4s ease-in-out infinite; }
+    .bob-1 { animation: bob 4.2s ease-in-out infinite; }
+    .bob-2 { animation: bobAlt 4.8s ease-in-out infinite; }
+    .spin-cw { animation: spinSlow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .spin-ccw { animation: spinReverse 18s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .role-1 { animation: roleFade1 9s ease-in-out infinite; }
+    .role-2 { animation: roleFade2 9s ease-in-out infinite; }
+    .role-3 { animation: roleFade3 9s ease-in-out infinite; }
+
+    @keyframes ringFill {
+      0% { stroke-dashoffset: 326.7; }
+      100% { stroke-dashoffset: 19.6; }
+    }
+    .rank-ring { animation: ringFill 1.8s ease-out forwards; }
+  </style>
+  <rect width="1200" height="330" rx="26" fill="url(#obsidianBg)"/>
+  <circle class="orb-1" cx="220" cy="170" r="190" fill="url(#orbCyan)"/>
+  <circle class="orb-2" cx="950" cy="140" r="200" fill="url(#orbViolet)"/>
+
+  <!-- Left Glass Panel: Telemetry -->
+  <g clip-path="url(#statsLeft)">
+    <rect x="12" y="10" width="578" height="310" rx="24" fill="url(#glassSurface)"/>
+    <rect class="shimmer" x="0" y="0" width="200" height="340" fill="url(#shimmerBeam)"/>
+  </g>
+  <rect x="12" y="10" width="578" height="310" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+
+  <text x="42" y="46" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="2" class="font-mono">LIVE TELEMETRY // @ABHINAVGIRI45</text>
+
+  <!-- Stat Rows -->
+  <g transform="translate(42, 74)">
+    <rect width="318" height="44" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <text x="16" y="27" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Total Contributions (12m)</text>
+    <text x="302" y="27" text-anchor="end" fill="#38BDF8" font-size="16" font-weight="700" class="font-mono">1,752</text>
+
+    <rect y="54" width="318" height="44" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <text x="16" y="81" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Total Commits</text>
+    <text x="302" y="81" text-anchor="end" fill="#C084FC" font-size="16" font-weight="700" class="font-mono">1,739</text>
+
+    <rect y="108" width="318" height="44" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <text x="16" y="135" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Public Repositories</text>
+    <text x="302" y="135" text-anchor="end" fill="#34D399" font-size="16" font-weight="700" class="font-mono">14</text>
+
+    <rect y="162" width="318" height="44" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <text x="16" y="189" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Stars Earned · Followers</text>
+    <text x="302" y="189" text-anchor="end" fill="#F472B6" font-size="16" font-weight="700" class="font-mono">9 ★ · 3</text>
+  </g>
+
+  <!-- Animated Rank Ring -->
+  <g transform="translate(476, 175)">
+    <circle cx="0" cy="0" r="76" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <circle cx="0" cy="0" r="52" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="10"/>
+    <circle class="rank-ring" cx="0" cy="0" r="52" stroke="url(#cyanViolet)" stroke-width="10" stroke-linecap="round"
+            stroke-dasharray="326.7" stroke-dashoffset="19.6" transform="rotate(-90)"/>
+    <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="800" class="font-sans">S+</text>
+    <text x="0" y="27" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-weight="600" letter-spacing="1.2" class="font-mono">RANK</text>
+  </g>
+
+  <!-- Right Glass Panel: Top Languages -->
+  <g clip-path="url(#statsRight)">
+    <rect x="610" y="10" width="578" height="310" rx="24" fill="url(#glassSurface)"/>
+    <rect class="shimmer" x="450" y="0" width="200" height="340" fill="url(#shimmerBeam)"/>
+  </g>
+  <rect x="610" y="10" width="578" height="310" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+
+  <text x="640" y="46" fill="#C084FC" font-size="12" font-weight="700" letter-spacing="2" class="font-mono">LANGUAGE MATRIX // BY CODEBASE</text>
+  <text x="640" y="95" fill="#E2E8F0" font-size="13.5" font-weight="600" class="font-sans">Shell</text><text x="1142" y="95" text-anchor="end" fill="#94A3B8" font-size="12.5" font-weight="600" class="font-mono">47.5%</text><rect x="640" y="102" width="502" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.08"/><rect x="640" y="102" width="237.7" height="8" rx="4" fill="#89e051" opacity="0.92"/><text x="640" y="131" fill="#E2E8F0" font-size="13.5" font-weight="600" class="font-sans">JavaScript</text><text x="1142" y="131" text-anchor="end" fill="#94A3B8" font-size="12.5" font-weight="600" class="font-mono">22.5%</text><rect x="640" y="138" width="502" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.08"/><rect x="640" y="138" width="112.6" height="8" rx="4" fill="#f1e05a" opacity="0.92"/><text x="640" y="167" fill="#E2E8F0" font-size="13.5" font-weight="600" class="font-sans">HTML</text><text x="1142" y="167" text-anchor="end" fill="#94A3B8" font-size="12.5" font-weight="600" class="font-mono">17.7%</text><rect x="640" y="174" width="502" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.08"/><rect x="640" y="174" width="88.6" height="8" rx="4" fill="#e34c26" opacity="0.92"/><text x="640" y="203" fill="#E2E8F0" font-size="13.5" font-weight="600" class="font-sans">Python</text><text x="1142" y="203" text-anchor="end" fill="#94A3B8" font-size="12.5" font-weight="600" class="font-mono">4.3%</text><rect x="640" y="210" width="502" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.08"/><rect x="640" y="210" width="25.7" height="8" rx="4" fill="#3572A5" opacity="0.92"/><text x="640" y="239" fill="#E2E8F0" font-size="13.5" font-weight="600" class="font-sans">C++</text><text x="1142" y="239" text-anchor="end" fill="#94A3B8" font-size="12.5" font-weight="600" class="font-mono">3.1%</text><rect x="640" y="246" width="502" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.08"/><rect x="640" y="246" width="25.7" height="8" rx="4" fill="#f34b7d" opacity="0.92"/><text x="640" y="275" fill="#E2E8F0" font-size="13.5" font-weight="600" class="font-sans">TypeScript</text><text x="1142" y="275" text-anchor="end" fill="#94A3B8" font-size="12.5" font-weight="600" class="font-mono">2.3%</text><rect x="640" y="282" width="502" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.08"/><rect x="640" y="282" width="25.7" height="8" rx="4" fill="#3178c6" opacity="0.92"/>
+</svg>

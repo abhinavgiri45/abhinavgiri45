@@ -1,93 +1,54 @@
 <div align="center">
 
-<img src="./assets/hero-banner.gif" alt="Abhinav Giri — dark violet studio cover with a particle monogram and animated liquid glass" width="100%">
+<img src="./assets/hero-glass.svg" alt="Abhinav Giri — Animated Liquid Glass Hero" width="100%" />
 
-### Software · Products · Experiments
+<br/><br/>
 
-[![GitHub Developer Program](https://img.shields.io/badge/GitHub-Developer%20Program-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abhinavgiri45)
-[![X](https://img.shields.io/badge/X-@AbhinavGiri45-111111?style=for-the-badge&logo=x&logoColor=white)](https://x.com/AbhinavGiri45)
-[![Instagram](https://img.shields.io/badge/Instagram-@abhinavgiri45-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/abhinavgiri45)
-[![Email](https://img.shields.io/badge/Email-Say%20hello-D97706?style=for-the-badge&logo=gmail&logoColor=white)](mailto:abhinavgiri370@gmail.com)
+<!-- Glassy Connect Dock -->
+<a href="https://github.com/abhinavgiri45"><img src="https://img.shields.io/badge/GitHub-Developer%20Program-0B1120?style=for-the-badge&logo=github&logoColor=38BDF8" alt="GitHub" /></a>
+<a href="https://giri-os.pages.dev"><img src="https://img.shields.io/badge/Website-giri--os.pages.dev-0B1120?style=for-the-badge&logo=googlechrome&logoColor=C084FC" alt="Website" /></a>
+<a href="https://x.com/AbhinavGiri45"><img src="https://img.shields.io/badge/X-@AbhinavGiri45-0B1120?style=for-the-badge&logo=x&logoColor=E2E8F0" alt="X" /></a>
+<a href="https://instagram.com/abhinavgiri45"><img src="https://img.shields.io/badge/Instagram-@abhinavgiri45-0B1120?style=for-the-badge&logo=instagram&logoColor=F472B6" alt="Instagram" /></a>
+<a href="mailto:abhinavgiri370@gmail.com"><img src="https://img.shields.io/badge/Email-Say%20Hello-0B1120?style=for-the-badge&logo=gmail&logoColor=34D399" alt="Email" /></a>
+<img src="https://komarev.com/ghpvc/?username=abhinavgiri45&label=VIEWS&color=0B1120&style=for-the-badge" alt="Profile Views" />
 
-*I like making useful things and seeing how far an idea can go.*
+<br/><br/>
 
-</div>
-
-<div align="center">
-  <img src="./assets/violet-liquid-loop.gif" alt="Violet liquid swirling inside a glass vessel" width="250">
-</div>
-
-### Currently building
-
-| Project | What it is |
-| :--- | :--- |
-| **[PustakVerse](https://pustakverse.pages.dev/)** | Books, discovery, and a calmer place to learn. |
-| **[Giri Orbit](https://giri-orbit.pages.dev/)** · `giri-orbit` | A browser-based workspace for everyday making. |
-| **[Giri OS](https://giri-os.pages.dev/)** | **ONE SYSTEM. INFINITE POSSIBILITIES.** |
-
-<div align="center">
-  <img src="./assets/about-id-card.png" alt="Projects — PustakVerse, Giri Orbit, and Giri OS" width="100%">
-</div>
-
-### Tools I reach for
-
-<div align="center">
-
-![Python](https://img.shields.io/badge/Python-181326?style=flat-square&logo=python&logoColor=FBBF24)
-![JavaScript](https://img.shields.io/badge/JavaScript-181326?style=flat-square&logo=javascript&logoColor=FBBF24)
-![TypeScript](https://img.shields.io/badge/TypeScript-181326?style=flat-square&logo=typescript&logoColor=A78BFA)
-![HTML](https://img.shields.io/badge/HTML-181326?style=flat-square&logo=html5&logoColor=F472B6)
-![CSS](https://img.shields.io/badge/CSS-181326?style=flat-square&logo=css3&logoColor=38BDF8)
-![Shell](https://img.shields.io/badge/Shell%20%2F%20Linux-181326?style=flat-square&logo=linux&logoColor=FBBF24)
-![C++](https://img.shields.io/badge/C%2B%2B-181326?style=flat-square&logo=cplusplus&logoColor=A78BFA)
+<img src="./assets/about-connect-glass.svg" alt="About Abhinav Giri" width="100%" />
 
 </div>
 
-### GitHub activity
+<br/>
 
-Live contribution and repository telemetry, with the weekly rhythm and streak below.
-
+<!-- Clickable Liquid Glass Project Bento Grid -->
 <div align="center">
-  <img src="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-stats.svg" alt="Live GitHub commits, stars, merged pull requests, issues, and rank" width="100%">
+
+<a href="https://giri-os.pages.dev"><img src="./assets/project-giri-os.svg" alt="Giri OS" width="49%" /></a>
+<a href="https://giri-orbit.pages.dev"><img src="./assets/project-giri-orbit.svg" alt="Giri Orbit" width="49%" /></a>
+
+<a href="https://pustakverse.pages.dev"><img src="./assets/project-pustakverse.svg" alt="PustakVerse" width="49%" /></a>
+<a href="https://github.com/abhinavgiri45/jatayu"><img src="./assets/project-jatayu.svg" alt="JATAYU" width="49%" /></a>
+
+<a href="https://github.com/abhinavgiri45/girionix-ai"><img src="./assets/project-girionix.svg" alt="Abyntra / Girionix AI" width="100%" /></a>
+
 </div>
 
-<div align="center">
-  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=abhinavgiri45&layout=compact&theme=radical&hide_border=true&include_all_commits=true" alt="Most used languages" width="48%">
-  <img src="https://streak-stats.demolab.com/?user=abhinavgiri45&background=0B0618&ring=A78BFA&fire=FBBF24&currStreakLabel=FBBF24&sideLabels=C5B9DF&dates=8D7BA8&hide_border=true" alt="GitHub contribution streak" width="48%">
-</div>
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=abhinavgiri45&bg_color=0b0618&color=c5b9df&line=8b5cf6&point=fbbf24&area=true&hide_border=true" alt="GitHub activity graph" width="100%">
-</div>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-contribution-grid-snake.svg">
-    <img alt="Animated GitHub contribution snake" src="https://raw.githubusercontent.com/abhinavgiri45/abhinavgiri45/output/github-contribution-grid-snake.svg" width="100%">
-  </picture>
-</div>
-
-### Engineering trophies
-
-<div align="center">
-  <img src="https://github-profile-trophy-zeta.vercel.app/?username=abhinavgiri45&title=Commits,PullRequest,Repositories,MultipleLang,Stars,Followers,Issues&theme=radical&no-frame=true&no-bg=true&margin-w=6" alt="Abhinav's GitHub engineering trophies" width="100%">
-</div>
-
-### GitHub Stats & Telemetry
-
-<div align="center">
-  <img src="./assets/github-stats-dashboard.png" alt="Illustrative language and project-focus dashboard; live activity appears above" width="100%">
-</div>
-
-### Engineering Highlights
-
-<div align="center">
-  <img src="./assets/activity-highlights.png" alt="How I like to build: start small, keep the details, make it ownable, ship and learn" width="100%">
-</div>
+<br/>
 
 <div align="center">
 
-![Profile views](https://komarev.com/ghpvc/?username=abhinavgiri45&label=PROFILE%20VIEWS&color=8b5cf6&style=flat-square)
+<img src="./assets/tech-stack-glass.svg" alt="Core Stack & Tooling" width="100%" />
+
+<br/><br/>
+
+<img src="./assets/github-stats-glass.svg" alt="Live GitHub Telemetry & Language Matrix" width="100%" />
+
+<br/><br/>
+
+<img src="./assets/github-activity-glass.svg" alt="Activity Wave & Streak Telemetry" width="100%" />
+
+<br/><br/>
+
+<img src="./assets/footer-glass.svg" alt="Abhinav Giri Footer" width="100%" />
 
 </div>
