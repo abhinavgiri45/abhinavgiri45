@@ -703,10 +703,10 @@ def build_focus_areas_svg() -> str:
         (
             "WEB &amp; NAVIGATION",
             "#34D399",
-            "Pages, Mapping &amp; AI",
+            "Pages, Mapping &amp; Web",
             "Shipping offline-first web",
             "suites, Indian navigation",
-            "tools, and Girionix AI.",
+            "tools, and web platforms.",
         ),
     ]
     blocks = []
@@ -1001,7 +1001,6 @@ def build_suite_breakdown_svg() -> str:
         ("Giri Orbit", "Drift Docs · Axis Sheets · Kinetic Presentations · Aegis PDF Studio", "#C084FC", "Win32 C++ · Web · APK"),
         ("PustakVerse", "Books, discovery & calmer reading experience on the web", "#34D399", "HTML · JS · Python"),
         ("JATAYU", "Open-source Indian navigation, positioning & mapping stack", "#F472B6", "TS · C++ · QML · CMake"),
-        ("Girionix AI", "Multimodal AI assistant workspace & native Android APK", "#38BDF8", "Shell · JS · Kotlin"),
     ]
     row_svgs = []
     for idx, (title, desc, col, stack) in enumerate(rows):
@@ -1016,21 +1015,21 @@ def build_suite_breakdown_svg() -> str:
             f'</g></g>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="368" viewBox="0 0 1200 368" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="314" viewBox="0 0 1200 314" fill="none">
   <defs>
     {SHARED_DEFS}
-    <clipPath id="suiteClip"><rect x="12" y="10" width="1176" height="348" rx="24"/></clipPath>
+    <clipPath id="suiteClip"><rect x="12" y="10" width="1176" height="294" rx="24"/></clipPath>
   </defs>
   <style>{SHARED_STYLES}</style>
-  <rect width="1200" height="368" rx="26" fill="url(#obsidianBg)"/>
-  <circle class="orb-1" cx="200" cy="180" r="190" fill="url(#orbCyan)"/>
-  <circle class="orb-2" cx="1000" cy="190" r="190" fill="url(#orbViolet)"/>
+  <rect width="1200" height="314" rx="26" fill="url(#obsidianBg)"/>
+  <circle class="orb-1" cx="200" cy="150" r="180" fill="url(#orbCyan)"/>
+  <circle class="orb-2" cx="1000" cy="160" r="180" fill="url(#orbViolet)"/>
 
   <g clip-path="url(#suiteClip)">
-    <rect x="12" y="10" width="1176" height="348" rx="24" fill="url(#glassSurface)"/>
-    <rect class="shimmer" x="0" y="0" width="220" height="380" fill="url(#shimmerBeam)"/>
+    <rect x="12" y="10" width="1176" height="294" rx="24" fill="url(#glassSurface)"/>
+    <rect class="shimmer" x="0" y="0" width="220" height="320" fill="url(#shimmerBeam)"/>
   </g>
-  <rect x="12" y="10" width="1176" height="348" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+  <rect x="12" y="10" width="1176" height="294" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
   <text x="36" y="48" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="1.6" class="font-mono">ECOSYSTEM &amp; ARCHITECTURE OVERVIEW</text>
   {''.join(row_svgs)}
@@ -1040,7 +1039,7 @@ def build_suite_breakdown_svg() -> str:
 def build_highlights_svg(m: dict) -> str:
     items = [
         ("GITHUB DEV PROGRAM", "Verified Member", "Building open-source tools", "#38BDF8"),
-        ("5 LIVE WEBSITES", "Cloudflare &amp; GH Pages", "giri-os · orbit · pustak · jatayu · ai", "#C084FC"),
+        ("4 LIVE WEBSITES", "Cloudflare &amp; GH Pages", "giri-os · orbit · pustak · jatayu", "#C084FC"),
         ("CROSS-PLATFORM", "OS · Desktop · Mobile", "Linux, Win32 C++, Android APK", "#34D399"),
         ("ACTIVE BUILDER", f"{m['total_contributions']:,} Contribs", f"Across {m['total_repos']} public repos", "#F472B6"),
     ]
@@ -1114,11 +1113,14 @@ def main() -> None:
 
     outputs = {
         "hero-glass.svg": build_hero_svg(m),
-        "pill-github.svg": build_pill_svg("GitHub Dev", "#38BDF8", 174),
-        "pill-web.svg": build_pill_svg("giri-os.pages.dev", "#C084FC", 206),
-        "pill-x.svg": build_pill_svg("X · @AbhinavGiri45", "#E2E8F0", 206),
-        "pill-ig.svg": build_pill_svg("Instagram", "#F472B6", 168),
-        "pill-mail.svg": build_pill_svg("Say Hello", "#34D399", 164),
+        "pill-github.svg": build_pill_svg("GitHub Dev", "#38BDF8", 168),
+        "pill-web.svg": build_pill_svg("giri-os.pages.dev", "#C084FC", 198),
+        "pill-orbit.svg": build_pill_svg("giri-orbit.pages.dev", "#38BDF8", 214),
+        "pill-pustak.svg": build_pill_svg("pustakverse.pages.dev", "#34D399", 224),
+        "pill-jatayu.svg": build_pill_svg("jatayu-5dm.pages.dev", "#F472B6", 222),
+        "pill-x.svg": build_pill_svg("X · @AbhinavGiri45", "#E2E8F0", 202),
+        "pill-ig.svg": build_pill_svg("Instagram", "#F472B6", 164),
+        "pill-mail.svg": build_pill_svg("abhinavgiri370@gmail.com", "#34D399", 256),
         "about-connect-glass.svg": build_about_svg(),
         "project-giri-os.svg": build_project_card_svg(
             "Giri OS",
@@ -1156,22 +1158,10 @@ def main() -> None:
             "#F472B6",
             "orbPink",
         ),
-        "project-girionix.svg": build_project_card_svg(
-            "Girionix AI",
-            "AI ASSISTANT & WORKSPACE",
-            "Multimodal AI assistant, local workspace tools & native Android APK.",
-            "Built for fast everyday workflows.",
-            ["Shell", "JavaScript", "Kotlin", "HTML/CSS"],
-            "#38BDF8",
-            "orbCyan",
-            width=1180,
-            height=195,
-        ),
-        "site-giri-os.svg": build_site_card_svg("Giri OS", "giri-os.pages.dev", "Official Linux OS portal & docs", "#38BDF8", "orbCyan"),
-        "site-giri-orbit.svg": build_site_card_svg("Giri Orbit", "giri-orbit.pages.dev", "Cloud-free office suite online", "#C084FC", "orbViolet"),
-        "site-pustakverse.svg": build_site_card_svg("PustakVerse", "pustakverse.pages.dev", "Books & learning platform", "#34D399", "orbEmerald"),
-        "site-girionix.svg": build_site_card_svg("Girionix AI", "girionix-ai.pages.dev", "Multimodal AI web workspace", "#38BDF8", "orbCyan", width=580, height=124),
-        "site-jatayu.svg": build_site_card_svg("JATAYU", "jatayu-5dm.pages.dev", "Indian navigation & mapping web", "#F472B6", "orbPink", width=580, height=124),
+        "site-giri-os.svg": build_site_card_svg("Giri OS", "giri-os.pages.dev", "Official Linux OS portal & docs", "#38BDF8", "orbCyan", width=585, height=124),
+        "site-giri-orbit.svg": build_site_card_svg("Giri Orbit", "giri-orbit.pages.dev", "Cloud-free office suite online", "#C084FC", "orbViolet", width=585, height=124),
+        "site-pustakverse.svg": build_site_card_svg("PustakVerse", "pustakverse.pages.dev", "Books & learning platform", "#34D399", "orbEmerald", width=585, height=124),
+        "site-jatayu.svg": build_site_card_svg("JATAYU", "jatayu-5dm.pages.dev", "Indian navigation & mapping web", "#F472B6", "orbPink", width=585, height=124),
         "suite-breakdown-glass.svg": build_suite_breakdown_svg(),
         "highlights-glass.svg": build_highlights_svg(m),
         "tech-stack-glass.svg": build_tech_stack_svg(),
