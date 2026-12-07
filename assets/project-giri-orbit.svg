@@ -213,7 +213,7 @@
   </g>
 
   <text x="36" y="84" fill="#FFFFFF" font-size="26" font-weight="800" class="font-sans">Giri Orbit</text>
-  <text x="36" y="114" fill="#CBD5E1" font-size="14.5" font-weight="400" class="font-sans">Cloud-free office suite &amp;amp; native Win32 C++ apps.</text>
+  <text x="36" y="114" fill="#CBD5E1" font-size="14.5" font-weight="400" class="font-sans">Cloud-free office suite &amp; native Win32 C++ apps.</text>
   <text x="36" y="137" fill="#94A3B8" font-size="13.5" font-weight="400" class="font-sans">Drift Docs · Axis Sheets · Kinetic · Aegis PDF</text>
 
   <g class="bob-1"><rect x="36" y="162" width="51" height="28" rx="14" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/><text x="61.3" y="180.5" text-anchor="middle" fill="#E2E8F0" font-size="11.5" font-weight="600" class="font-mono">C++</text></g><g class="bob-2"><rect x="96.6" y="162" width="108" height="28" rx="14" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/><text x="150.6" y="180.5" text-anchor="middle" fill="#E2E8F0" font-size="11.5" font-weight="600" class="font-mono">JavaScript</text></g><g class="bob-1"><rect x="214.6" y="162" width="92" height="28" rx="14" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/><text x="260.4" y="180.5" text-anchor="middle" fill="#E2E8F0" font-size="11.5" font-weight="600" class="font-mono">HTML/CSS</text></g><g class="bob-2"><rect x="316.2" y="162" width="83" height="28" rx="14" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/><text x="357.9" y="180.5" text-anchor="middle" fill="#E2E8F0" font-size="11.5" font-weight="600" class="font-mono">Android</text></g>

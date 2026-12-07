@@ -24,7 +24,7 @@
 
 <br/>
 
-<a href="https://github.com/abhinavgiri45/girionix-ai"><img src="./assets/project-girionix.svg" alt="Girionix AI" width="48.5%" /></a> <a href="https://github.com/abhinavgiri45/City53"><img src="./assets/project-vedic-city53.svg" alt="Vedic Dynamics & City53" width="48.5%" /></a>
+<a href="https://github.com/abhinavgiri45/girionix-ai"><img src="./assets/project-girionix.svg" alt="Girionix AI" width="100%" /></a>
 
 <br/><br/>
 
