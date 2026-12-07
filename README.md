@@ -21,15 +21,6 @@
 
 <br/><br/>
 
-<!-- Live Websites Grid (2 x 2) -->
-<a href="https://giri-os.pages.dev/"><img src="./assets/site-giri-os.svg" alt="Giri OS Website" width="48.5%" /></a> <a href="https://giri-orbit.pages.dev/"><img src="./assets/site-giri-orbit.svg" alt="Giri Orbit Website" width="48.5%" /></a>
-
-<br/>
-
-<a href="https://pustakverse.pages.dev/"><img src="./assets/site-pustakverse.svg" alt="PustakVerse Website" width="48.5%" /></a> <a href="https://jatayu-5dm.pages.dev/"><img src="./assets/site-jatayu.svg" alt="JATAYU Website" width="48.5%" /></a>
-
-<br/><br/>
-
 <!-- Featured Repositories Grid (2 x 2) -->
 <a href="https://github.com/abhinavgiri45/giri-os"><img src="./assets/project-giri-os.svg" alt="Giri OS" width="48.5%" /></a> <a href="https://github.com/abhinavgiri45/giri-orbit"><img src="./assets/project-giri-orbit.svg" alt="Giri Orbit" width="48.5%" /></a>
 
