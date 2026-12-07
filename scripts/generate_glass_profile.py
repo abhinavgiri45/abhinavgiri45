@@ -631,17 +631,17 @@ def build_project_card_svg(
 def build_tech_stack_svg() -> str:
     items = [
         ("Python", "#38BDF8", "Scripting &amp; OS"),
-        ("TypeScript", "#60A5FA", "Web Apps"),
         ("JavaScript", "#FBBF24", "Full-Stack"),
+        ("TypeScript", "#60A5FA", "Web Apps"),
+        ("SQL", "#38BDF8", "Databases &amp; Queries"),
         ("C++", "#F472B6", "Win32 Desktop"),
         ("Kotlin", "#A855F7", "Android APK"),
         ("HTML / CSS", "#FB7185", "UI &amp; Layout"),
         ("Shell / Linux", "#34D399", "System &amp; CLI"),
         ("QML / CMake", "#2DD4BF", "Cross-Platform"),
         ("Git &amp; Actions", "#F97316", "Automation"),
-        ("Cloudflare", "#38BDF8", "Pages &amp; Edge"),
         ("Win32 API", "#C084FC", "Native Windows"),
-        ("Android SDK", "#34D399", "Mobile Builds"),
+        ("Cloudflare", "#34D399", "Pages &amp; Edge"),
     ]
     tiles = []
     for idx, (name, color, sub) in enumerate(items):
@@ -1158,7 +1158,6 @@ def main() -> None:
             "#F472B6",
             "orbPink",
         ),
-        "suite-breakdown-glass.svg": build_suite_breakdown_svg(),
         "highlights-glass.svg": build_highlights_svg(m),
         "tech-stack-glass.svg": build_tech_stack_svg(),
         "focus-areas-glass.svg": build_focus_areas_svg(),

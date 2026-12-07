@@ -30,10 +30,6 @@
 
 <br/><br/>
 
-<img src="./assets/suite-breakdown-glass.svg" alt="Ecosystem & Architecture Overview" width="100%" />
-
-<br/><br/>
-
 <img src="./assets/focus-areas-glass.svg" alt="How I Build" width="100%" />
 
 <br/><br/>
