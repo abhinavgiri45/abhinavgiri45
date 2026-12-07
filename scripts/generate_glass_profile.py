@@ -9,7 +9,7 @@ import math
 import os
 import sys
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
@@ -102,14 +102,12 @@ def compute_metrics(raw: dict) -> dict:
     total_prs = contrib["totalPullRequestContributions"]
     total_issues = contrib["totalIssueContributions"]
 
-    # Flatten contribution days
     days = []
     for week in cal["weeks"]:
         for d in week["contributionDays"]:
             days.append((d["date"], d["contributionCount"]))
     days.sort(key=lambda x: x[0])
 
-    # Compute longest streak, current streak, active days, peak day
     longest_streak = 0
     running = 0
     active_days = 0
@@ -128,7 +126,6 @@ def compute_metrics(raw: dict) -> dict:
             peak_count = cnt
             peak_date = dt_str
 
-    # Current streak (allow today to be 0 if yesterday > 0, or count backwards from latest)
     current_streak = 0
     for i in range(len(days) - 1, -1, -1):
         cnt = days[i][1]
@@ -139,7 +136,6 @@ def compute_metrics(raw: dict) -> dict:
         else:
             break
 
-    # Aggregate languages across owned non-fork repos
     lang_bytes: dict[str, int] = {}
     lang_colors: dict[str, str] = {}
     excluded = {"Batchfile", "PowerShell"}
@@ -154,7 +150,7 @@ def compute_metrics(raw: dict) -> dict:
             lang_colors[name] = color
 
     total_bytes = max(1, sum(lang_bytes.values()))
-    top_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)[:7]
+    top_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)[:6]
     languages = [
         {
             "name": name,
@@ -164,7 +160,6 @@ def compute_metrics(raw: dict) -> dict:
         for name, size in top_langs
     ]
 
-    # Rank calculation
     score = total_contributions * 0.5 + total_stars * 15 + total_repos * 8 + followers * 10
     if score >= 1000:
         rank = "S+"
@@ -197,47 +192,46 @@ def compute_metrics(raw: dict) -> dict:
         "peak_date": peak_date,
         "languages": languages,
         "recent_days": days[-42:],
-        "all_weeks": cal["weeks"][-36:],
         "rank": rank,
         "rank_pct": rank_pct,
-        "updated_at": datetime.utcnow().strftime("%b %d, %Y · %H:%M UTC"),
+        "updated_at": datetime.now(timezone.utc).strftime("%b %d, %Y · %H:%M UTC"),
     }
 
 
 SHARED_DEFS = """
     <linearGradient id="obsidianBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050814"/>
-      <stop offset="50%" stop-color="#090D1F"/>
-      <stop offset="100%" stop-color="#040711"/>
+      <stop offset="0%" stop-color="#040712"/>
+      <stop offset="50%" stop-color="#090F24"/>
+      <stop offset="100%" stop-color="#040712"/>
     </linearGradient>
 
     <linearGradient id="glassSurface" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.12"/>
       <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
     </linearGradient>
 
     <linearGradient id="glassSurfaceInner" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
     </linearGradient>
 
     <linearGradient id="glassBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
-      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.25"/>
-      <stop offset="70%" stop-color="#A855F7" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#A855F7" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.10"/>
     </linearGradient>
 
     <linearGradient id="glassBorderSubtle" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
     </linearGradient>
 
     <linearGradient id="auroraText" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#E0F2FE"/>
-      <stop offset="35%" stop-color="#38BDF8"/>
-      <stop offset="70%" stop-color="#C084FC"/>
+      <stop offset="32%" stop-color="#38BDF8"/>
+      <stop offset="68%" stop-color="#C084FC"/>
       <stop offset="100%" stop-color="#F472B6"/>
     </linearGradient>
 
@@ -249,36 +243,36 @@ SHARED_DEFS = """
 
     <linearGradient id="shimmerBeam" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.11"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
 
     <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
-      <stop offset="60%" stop-color="#0284C7" stop-opacity="0.18"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.58"/>
+      <stop offset="60%" stop-color="#0284C7" stop-opacity="0.20"/>
       <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
     </radialGradient>
 
     <radialGradient id="orbViolet" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.55"/>
-      <stop offset="60%" stop-color="#6D28D9" stop-opacity="0.18"/>
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.58"/>
+      <stop offset="60%" stop-color="#6D28D9" stop-opacity="0.20"/>
       <stop offset="100%" stop-color="#6D28D9" stop-opacity="0"/>
     </radialGradient>
 
     <radialGradient id="orbEmerald" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#34D399" stop-opacity="0.45"/>
-      <stop offset="60%" stop-color="#059669" stop-opacity="0.15"/>
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.48"/>
+      <stop offset="60%" stop-color="#059669" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
     </radialGradient>
 
     <radialGradient id="orbPink" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.48"/>
-      <stop offset="60%" stop-color="#DB2777" stop-opacity="0.15"/>
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.50"/>
+      <stop offset="60%" stop-color="#DB2777" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#DB2777" stop-opacity="0"/>
     </radialGradient>
 
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -292,28 +286,44 @@ SHARED_STYLES = """
 
     @keyframes floatSlow {
       0%, 100% { transform: translate(0px, 0px) scale(1); }
-      33% { transform: translate(22px, -16px) scale(1.05); }
-      66% { transform: translate(-18px, 14px) scale(0.96); }
+      33% { transform: translate(24px, -18px) scale(1.06); }
+      66% { transform: translate(-20px, 16px) scale(0.95); }
     }
     @keyframes floatReverse {
       0%, 100% { transform: translate(0px, 0px) scale(1); }
-      50% { transform: translate(-26px, 18px) scale(1.07); }
+      50% { transform: translate(-28px, 20px) scale(1.08); }
     }
     @keyframes bob {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
     }
     @keyframes bobAlt {
-      0%, 100% { transform: translateY(-3px); }
+      0%, 100% { transform: translateY(-4px); }
       50% { transform: translateY(5px); }
     }
+    @keyframes eqBar1 {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1.15); }
+    }
+    @keyframes eqBar2 {
+      0%, 100% { transform: scaleY(1.1); }
+      50% { transform: scaleY(0.4); }
+    }
     @keyframes shimmerSweep {
-      0% { transform: translateX(-450px) skewX(-20deg); }
-      45%, 100% { transform: translateX(1500px) skewX(-20deg); }
+      0% { transform: translateX(-480px) skewX(-20deg); }
+      45%, 100% { transform: translateX(1550px) skewX(-20deg); }
+    }
+    @keyframes borderComet {
+      0% { stroke-dashoffset: 3200; }
+      100% { stroke-dashoffset: 0; }
     }
     @keyframes pulseGlow {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
+      0%, 100% { opacity: 0.35; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.95; }
     }
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
@@ -327,9 +337,17 @@ SHARED_STYLES = """
       0% { stroke-dashoffset: 1800; }
       100% { stroke-dashoffset: 0; }
     }
+    @keyframes flowDash {
+      0% { stroke-dashoffset: 240; }
+      100% { stroke-dashoffset: 0; }
+    }
     @keyframes barGrow {
       0% { transform: scaleX(0); }
       100% { transform: scaleX(1); }
+    }
+    @keyframes shardDrift {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      50% { transform: translate(14px, -18px) rotate(12deg); }
     }
     @keyframes roleFade1 {
       0%, 28% { opacity: 1; transform: translateY(0px); }
@@ -346,162 +364,198 @@ SHARED_STYLES = """
       68%, 94% { opacity: 1; transform: translateY(0px); }
       100% { opacity: 0; transform: translateY(-8px); }
     }
-    .orb-1 { animation: floatSlow 13s ease-in-out infinite; }
-    .orb-2 { animation: floatReverse 16s ease-in-out infinite; }
-    .orb-3 { animation: floatSlow 19s ease-in-out infinite 2s; }
-    .shimmer { animation: shimmerSweep 6.5s ease-in-out infinite; }
-    .pulse { animation: pulseGlow 2.4s ease-in-out infinite; }
-    .bob-1 { animation: bob 4.2s ease-in-out infinite; }
-    .bob-2 { animation: bobAlt 4.8s ease-in-out infinite; }
-    .spin-cw { animation: spinSlow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
-    .spin-ccw { animation: spinReverse 18s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .orb-1 { animation: floatSlow 12s ease-in-out infinite; }
+    .orb-2 { animation: floatReverse 15s ease-in-out infinite; }
+    .orb-3 { animation: floatSlow 18s ease-in-out infinite 2s; }
+    .shimmer { animation: shimmerSweep 5.8s ease-in-out infinite; }
+    .comet { stroke-dasharray: 160 3040; animation: borderComet 7s linear infinite; }
+    .pulse { animation: pulseGlow 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .twinkle-1 { animation: twinkle 2.8s ease-in-out infinite; }
+    .twinkle-2 { animation: twinkle 3.6s ease-in-out infinite 1.1s; }
+    .twinkle-3 { animation: twinkle 4.2s ease-in-out infinite 2.0s; }
+    .bob-1 { animation: bob 4.0s ease-in-out infinite; }
+    .bob-2 { animation: bobAlt 4.5s ease-in-out infinite; }
+    .bob-3 { animation: bob 4.8s ease-in-out infinite 0.7s; }
+    .bob-4 { animation: bobAlt 5.2s ease-in-out infinite 1.2s; }
+    .shard { animation: shardDrift 8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .spin-cw { animation: spinSlow 22s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .spin-ccw { animation: spinReverse 16s linear infinite; transform-box: fill-box; transform-origin: center; }
     .role-1 { animation: roleFade1 9s ease-in-out infinite; }
     .role-2 { animation: roleFade2 9s ease-in-out infinite; }
     .role-3 { animation: roleFade3 9s ease-in-out infinite; }
+    .eq-1 { animation: eqBar1 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+    .eq-2 { animation: eqBar2 1.7s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+    .eq-3 { animation: eqBar1 1.3s ease-in-out infinite 0.4s; transform-box: fill-box; transform-origin: bottom; }
+    .eq-4 { animation: eqBar2 1.6s ease-in-out infinite 0.2s; transform-box: fill-box; transform-origin: bottom; }
+    .eq-5 { animation: eqBar1 1.5s ease-in-out infinite 0.7s; transform-box: fill-box; transform-origin: bottom; }
 """
 
 
 def build_hero_svg(m: dict) -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" fill="none">
   <defs>
     {SHARED_DEFS}
-    <clipPath id="heroClip">
-      <rect x="20" y="20" width="1160" height="350" rx="28"/>
-    </clipPath>
-    <clipPath id="outerClip">
-      <rect x="0" y="0" width="1200" height="390" rx="32"/>
-    </clipPath>
+    <clipPath id="heroClip"><rect x="20" y="20" width="1160" height="360" rx="28"/></clipPath>
+    <clipPath id="outerClip"><rect x="0" y="0" width="1200" height="400" rx="32"/></clipPath>
   </defs>
   <style>{SHARED_STYLES}</style>
 
   <g clip-path="url(#outerClip)">
-    <rect width="1200" height="390" rx="32" fill="url(#obsidianBg)"/>
+    <rect width="1200" height="400" rx="32" fill="url(#obsidianBg)"/>
 
     <!-- Ambient Aurora Orbs -->
-    <circle class="orb-1" cx="190" cy="110" r="220" fill="url(#orbCyan)"/>
-    <circle class="orb-2" cx="980" cy="270" r="250" fill="url(#orbViolet)"/>
-    <circle class="orb-3" cx="620" cy="340" r="190" fill="url(#orbPink)"/>
-    <circle class="orb-1" cx="1050" cy="70" r="150" fill="url(#orbEmerald)"/>
+    <circle class="orb-1" cx="190" cy="110" r="230" fill="url(#orbCyan)"/>
+    <circle class="orb-2" cx="980" cy="270" r="260" fill="url(#orbViolet)"/>
+    <circle class="orb-3" cx="620" cy="350" r="200" fill="url(#orbPink)"/>
+    <circle class="orb-1" cx="1050" cy="70" r="160" fill="url(#orbEmerald)"/>
+
+    <!-- Floating Glass Prisms -->
+    <rect class="shard" x="780" y="45" width="44" height="44" rx="10" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1" transform="rotate(18 802 67)"/>
+    <rect class="shard" x="835" y="295" width="32" height="32" rx="8" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1" transform="rotate(-22 851 311)"/>
 
     <!-- Subtle perspective grid -->
-    <g opacity="0.07" stroke="#E2E8F0" stroke-width="1">
+    <g opacity="0.06" stroke="#E2E8F0" stroke-width="1">
       <line x1="0" y1="80" x2="1200" y2="80"/>
       <line x1="0" y1="160" x2="1200" y2="160"/>
       <line x1="0" y1="240" x2="1200" y2="240"/>
       <line x1="0" y1="320" x2="1200" y2="320"/>
-      <line x1="200" y1="0" x2="200" y2="390"/>
-      <line x1="400" y1="0" x2="400" y2="390"/>
-      <line x1="600" y1="0" x2="600" y2="390"/>
-      <line x1="800" y1="0" x2="800" y2="390"/>
-      <line x1="1000" y1="0" x2="1000" y2="390"/>
+      <line x1="200" y1="0" x2="200" y2="400"/>
+      <line x1="400" y1="0" x2="400" y2="400"/>
+      <line x1="600" y1="0" x2="600" y2="400"/>
+      <line x1="800" y1="0" x2="800" y2="400"/>
+      <line x1="1000" y1="0" x2="1000" y2="400"/>
     </g>
 
     <!-- Main Frosted Glass Container -->
     <g clip-path="url(#heroClip)">
-      <rect x="20" y="20" width="1160" height="350" rx="28" fill="url(#glassSurface)"/>
-      <!-- Top Specular Rim -->
-      <path d="M48 21 H1152" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5"/>
-      <!-- Shimmer Beam -->
-      <rect class="shimmer" x="0" y="0" width="240" height="420" fill="url(#shimmerBeam)"/>
+      <rect x="20" y="20" width="1160" height="360" rx="28" fill="url(#glassSurface)"/>
+      <path d="M48 21 H1152" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5"/>
+      <rect class="shimmer" x="0" y="0" width="240" height="430" fill="url(#shimmerBeam)"/>
     </g>
-    <rect x="20" y="20" width="1160" height="350" rx="28" stroke="url(#glassBorder)" stroke-width="1.6"/>
+    <rect x="20" y="20" width="1160" height="360" rx="28" stroke="url(#glassBorder)" stroke-width="1.5"/>
+    <!-- Animated Border Comet -->
+    <rect class="comet" x="20" y="20" width="1160" height="360" rx="28" stroke="#38BDF8" stroke-width="2.2" filter="url(#softGlow)"/>
 
     <!-- Live Status Glass Pill -->
     <g transform="translate(64, 58)">
-      <rect width="318" height="34" rx="17" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
-      <circle class="pulse" cx="20" cy="17" r="5" fill="#34D399" filter="url(#softGlow)"/>
-      <circle cx="20" cy="17" r="3" fill="#6EE7B7"/>
+      <rect width="330" height="34" rx="17" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+      <circle class="pulse" cx="20" cy="17" r="5.5" fill="#34D399" filter="url(#softGlow)"/>
+      <circle cx="20" cy="17" r="3" fill="#A7F3D0"/>
       <text x="36" y="21.5" fill="#E2E8F0" font-size="11.5" font-weight="600" letter-spacing="1.4" class="font-mono">BUILDING SYSTEMS · AI · PRODUCTS</text>
     </g>
 
     <!-- Main Hero Name -->
-    <text x="64" y="168" fill="url(#auroraText)" font-size="66" font-weight="800" letter-spacing="-1.5" class="font-sans">Abhinav Giri</text>
+    <text x="64" y="168" fill="url(#auroraText)" font-size="68" font-weight="800" letter-spacing="-1.5" class="font-sans">Abhinav Giri</text>
 
     <!-- Animated Cycling Role Subtitle -->
-    <g transform="translate(64, 184)">
-      <text x="0" y="24" fill="#38BDF8" font-size="20" font-weight="600" class="font-mono">❯</text>
-      <text x="24" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-1">Full-Stack Engineer &amp; Product Architect</text>
-      <text x="24" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-2">Creator of Giri OS, Giri Orbit &amp; PustakVerse</text>
-      <text x="24" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-3">GitHub Developer Program · Open-Source Builder</text>
+    <g transform="translate(64, 186)">
+      <text x="0" y="24" fill="#38BDF8" font-size="20" font-weight="700" class="font-mono">❯</text>
+      <text x="26" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-1">Full-Stack Engineer &amp; Product Architect</text>
+      <text x="26" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-2">Creator of Giri OS, Giri Orbit &amp; PustakVerse</text>
+      <text x="26" y="24" fill="#CBD5E1" font-size="21" font-weight="500" class="font-sans role-3">GitHub Developer Program · Open-Source Builder</text>
     </g>
 
     <!-- Floating Glass Metric Pills -->
-    <g transform="translate(64, 258)">
+    <g transform="translate(64, 264)">
       <g class="bob-1">
-        <rect x="0" y="0" width="178" height="66" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
-        <text x="18" y="26" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">CONTRIBUTIONS</text>
-        <text x="18" y="51" fill="#38BDF8" font-size="22" font-weight="700" class="font-sans">{m['total_contributions']:,}+</text>
+        <rect x="0" y="0" width="178" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
+        <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#38BDF8"/>
+        <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">CONTRIBUTIONS</text>
+        <text x="18" y="54" fill="#38BDF8" font-size="23" font-weight="800" class="font-sans">{m['total_contributions']:,}+</text>
       </g>
       <g class="bob-2" transform="translate(194, 0)">
-        <rect x="0" y="0" width="166" height="66" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
-        <text x="18" y="26" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">REPOSITORIES</text>
-        <text x="18" y="51" fill="#C084FC" font-size="22" font-weight="700" class="font-sans">{m['total_repos']} Public</text>
+        <rect x="0" y="0" width="166" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
+        <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#C084FC"/>
+        <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">REPOSITORIES</text>
+        <text x="18" y="54" fill="#C084FC" font-size="23" font-weight="800" class="font-sans">{m['total_repos']} Public</text>
       </g>
-      <g class="bob-1" transform="translate(376, 0)">
-        <rect x="0" y="0" width="174" height="66" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
-        <text x="18" y="26" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">PEAK VELOCITY</text>
-        <text x="18" y="51" fill="#34D399" font-size="22" font-weight="700" class="font-sans">{m['peak_count']} / day</text>
+      <g class="bob-3" transform="translate(376, 0)">
+        <rect x="0" y="0" width="174" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
+        <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#34D399"/>
+        <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">PEAK VELOCITY</text>
+        <text x="18" y="54" fill="#34D399" font-size="23" font-weight="800" class="font-sans">{m['peak_count']} / day</text>
       </g>
-      <g class="bob-2" transform="translate(566, 0)">
-        <rect x="0" y="0" width="166" height="66" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
-        <text x="18" y="26" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">DEV RANK</text>
-        <text x="18" y="51" fill="#F472B6" font-size="22" font-weight="700" class="font-sans">Tier {m['rank']}</text>
+      <g class="bob-4" transform="translate(566, 0)">
+        <rect x="0" y="0" width="166" height="70" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>
+        <rect x="18" y="0" width="60" height="2.5" rx="1.25" fill="#F472B6"/>
+        <text x="18" y="27" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1" class="font-mono">DEV RANK</text>
+        <text x="18" y="54" fill="#F472B6" font-size="23" font-weight="800" class="font-sans">Tier {m['rank']}</text>
       </g>
     </g>
 
     <!-- Right Orbital Glass Prism Emblem -->
-    <g transform="translate(995, 195)">
-      <circle cx="0" cy="0" r="112" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <g transform="translate(995, 200)">
+      <circle cx="0" cy="0" r="116" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
       <g class="spin-cw">
-        <circle cx="0" cy="0" r="92" stroke="url(#cyanViolet)" stroke-width="1.6" stroke-dasharray="14 10" opacity="0.8"/>
-        <circle cx="92" cy="0" r="5" fill="#38BDF8" filter="url(#softGlow)"/>
-        <circle cx="-92" cy="0" r="4" fill="#F472B6" filter="url(#softGlow)"/>
+        <circle cx="0" cy="0" r="95" stroke="url(#cyanViolet)" stroke-width="1.8" stroke-dasharray="16 10" opacity="0.85"/>
+        <circle cx="95" cy="0" r="5.5" fill="#38BDF8" filter="url(#softGlow)"/>
+        <circle cx="-95" cy="0" r="4.5" fill="#F472B6" filter="url(#softGlow)"/>
       </g>
       <g class="spin-ccw">
-        <circle cx="0" cy="0" r="66" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="6 8"/>
-        <circle cx="0" cy="-66" r="4.5" fill="#34D399" filter="url(#softGlow)"/>
+        <circle cx="0" cy="0" r="68" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="6 8"/>
+        <circle cx="0" cy="-68" r="4.5" fill="#34D399" filter="url(#softGlow)"/>
       </g>
-      <!-- Center Glass Monogram -->
-      <rect x="-36" y="-36" width="72" height="72" rx="20" fill="url(#glassSurface)" stroke="url(#glassBorder)" stroke-width="1.4"/>
-      <text x="0" y="10" text-anchor="middle" fill="url(#auroraText)" font-size="30" font-weight="800" class="font-sans">AG</text>
+      <rect x="-38" y="-38" width="76" height="76" rx="22" fill="url(#glassSurface)" stroke="url(#glassBorder)" stroke-width="1.5"/>
+      <text x="0" y="11" text-anchor="middle" fill="url(#auroraText)" font-size="32" font-weight="800" class="font-sans">AG</text>
     </g>
 
-    <!-- Floating Sparkles -->
-    <circle class="pulse" cx="840" cy="68" r="2.5" fill="#38BDF8"/>
-    <circle class="pulse" cx="1130" cy="140" r="2" fill="#F472B6"/>
-    <circle class="pulse" cx="880" cy="330" r="2.5" fill="#34D399"/>
+    <!-- Twinkling Stars -->
+    <circle class="twinkle-1" cx="850" cy="64" r="2.5" fill="#38BDF8"/>
+    <circle class="twinkle-2" cx="1136" cy="135" r="2.2" fill="#F472B6"/>
+    <circle class="twinkle-3" cx="885" cy="342" r="2.5" fill="#34D399"/>
+    <circle class="twinkle-1" cx="760" cy="180" r="2" fill="#C084FC"/>
   </g>
 </svg>"""
 
 
-def build_about_svg() -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="165" viewBox="0 0 1200 165" fill="none">
+def build_pill_svg(label: str, dot_color: str, width: int = 186) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="46" viewBox="0 0 {width} 46" fill="none">
   <defs>
     {SHARED_DEFS}
-    <clipPath id="aboutClip"><rect x="12" y="10" width="1176" height="145" rx="24"/></clipPath>
+    <clipPath id="pillClip"><rect x="2" y="2" width="{width - 4}" height="42" rx="21"/></clipPath>
   </defs>
   <style>{SHARED_STYLES}</style>
-  <rect width="1200" height="165" rx="26" fill="url(#obsidianBg)"/>
-  <circle class="orb-1" cx="240" cy="80" r="140" fill="url(#orbViolet)"/>
+  <rect width="{width}" height="46" rx="23" fill="url(#obsidianBg)"/>
+  <g clip-path="url(#pillClip)">
+    <rect x="2" y="2" width="{width - 4}" height="42" rx="21" fill="url(#glassSurface)"/>
+    <rect class="shimmer" x="0" y="0" width="80" height="50" fill="url(#shimmerBeam)"/>
+  </g>
+  <rect x="2" y="2" width="{width - 4}" height="42" rx="21" stroke="url(#glassBorder)" stroke-width="1.3"/>
+  <circle class="pulse" cx="24" cy="23" r="5" fill="{dot_color}" filter="url(#softGlow)"/>
+  <circle cx="24" cy="23" r="2.5" fill="#FFFFFF" opacity="0.9"/>
+  <text x="{(width + 18) / 2:.1f}" y="27.5" text-anchor="middle" fill="#F1F5F9" font-size="13.5" font-weight="700" letter-spacing="0.4" class="font-sans">{escape(label)}</text>
+</svg>"""
+
+
+def build_about_svg() -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" fill="none">
+  <defs>
+    {SHARED_DEFS}
+    <clipPath id="aboutClip"><rect x="12" y="10" width="1176" height="150" rx="24"/></clipPath>
+  </defs>
+  <style>{SHARED_STYLES}</style>
+  <rect width="1200" height="170" rx="26" fill="url(#obsidianBg)"/>
+  <circle class="orb-1" cx="240" cy="85" r="150" fill="url(#orbViolet)"/>
   <circle class="orb-2" cx="980" cy="85" r="150" fill="url(#orbCyan)"/>
 
   <g clip-path="url(#aboutClip)">
-    <rect x="12" y="10" width="1176" height="145" rx="24" fill="url(#glassSurface)"/>
+    <rect x="12" y="10" width="1176" height="150" rx="24" fill="url(#glassSurface)"/>
     <rect class="shimmer" x="0" y="0" width="220" height="180" fill="url(#shimmerBeam)"/>
   </g>
-  <rect x="12" y="10" width="1176" height="145" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+  <rect x="12" y="10" width="1176" height="150" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+  <rect class="comet" x="12" y="10" width="1176" height="150" rx="24" stroke="#C084FC" stroke-width="2" filter="url(#softGlow)"/>
 
   <text x="48" y="48" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="2" class="font-mono">ABOUT // PHILOSOPHY</text>
-  <text x="48" y="84" fill="#F8FAFC" font-size="22" font-weight="600" class="font-sans">I build independent systems, cloud-free workspaces &amp; human-centric AI.</text>
-  <text x="48" y="116" fill="#94A3B8" font-size="15.5" font-weight="400" class="font-sans">From custom Linux-based OS architecture and native Win32 C++ suites to modern web &amp; Android experiences.</text>
+  <text x="48" y="86" fill="#F8FAFC" font-size="22.5" font-weight="700" class="font-sans">I build independent systems, cloud-free workspaces &amp; human-centric AI.</text>
+  <text x="48" y="118" fill="#94A3B8" font-size="15.5" font-weight="400" class="font-sans">From custom Linux-based OS architecture and native Win32 C++ suites to modern web &amp; Android experiences.</text>
 
   <!-- Animated Equalizer Bars -->
-  <g transform="translate(1070, 52)">
-    <rect class="bob-1" x="0" y="14" width="8" height="36" rx="4" fill="#38BDF8" opacity="0.85"/>
-    <rect class="bob-2" x="14" y="4" width="8" height="46" rx="4" fill="#818CF8" opacity="0.9"/>
-    <rect class="bob-1" x="28" y="18" width="8" height="32" rx="4" fill="#C084FC" opacity="0.85"/>
-    <rect class="bob-2" x="42" y="8" width="8" height="42" rx="4" fill="#34D399" opacity="0.9"/>
-    <rect class="bob-1" x="56" y="20" width="8" height="30" rx="4" fill="#F472B6" opacity="0.85"/>
+  <g transform="translate(1068, 52)">
+    <rect class="eq-1" x="0" y="10" width="9" height="44" rx="4.5" fill="#38BDF8" opacity="0.9"/>
+    <rect class="eq-2" x="15" y="10" width="9" height="44" rx="4.5" fill="#818CF8" opacity="0.95"/>
+    <rect class="eq-3" x="30" y="10" width="9" height="44" rx="4.5" fill="#C084FC" opacity="0.9"/>
+    <rect class="eq-4" x="45" y="10" width="9" height="44" rx="4.5" fill="#34D399" opacity="0.95"/>
+    <rect class="eq-5" x="60" y="10" width="9" height="44" rx="4.5" fill="#F472B6" opacity="0.9"/>
   </g>
 </svg>"""
 
@@ -514,16 +568,19 @@ def build_project_card_svg(
     chips: list[str],
     accent: str,
     orb_id: str,
-    width: int = 580,
-    height: int = 210,
+    width: int = 585,
+    height: int = 216,
 ) -> str:
     chip_svg = []
     cx = 36
-    for ch in chips:
-        w = len(ch) * 8.2 + 24
+    chip_y = height - 54
+    for idx, ch in enumerate(chips):
+        w = len(ch) * 8.2 + 26
         chip_svg.append(
-            f'<rect x="{cx}" y="{height - 54}" width="{w:.0f}" height="28" rx="14" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>'
-            f'<text x="{cx + w/2:.1f}" y="{height - 35.5}" text-anchor="middle" fill="#E2E8F0" font-size="11.5" font-weight="600" class="font-mono">{escape(ch)}</text>'
+            f'<g class="bob-{(idx % 2) + 1}">'
+            f'<rect x="{cx}" y="{chip_y}" width="{w:.0f}" height="28" rx="14" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>'
+            f'<text x="{cx + w/2:.1f}" y="{chip_y + 18.5}" text-anchor="middle" fill="#E2E8F0" font-size="11.5" font-weight="600" class="font-mono">{escape(ch)}</text>'
+            f'</g>'
         )
         cx += w + 10
 
@@ -534,29 +591,30 @@ def build_project_card_svg(
   </defs>
   <style>{SHARED_STYLES}</style>
   <rect width="{width}" height="{height}" rx="24" fill="url(#obsidianBg)"/>
-  <circle class="orb-1" cx="{width - 90}" cy="48" r="130" fill="url(#{orb_id})"/>
-  <circle class="orb-2" cx="80" cy="{height - 20}" r="110" fill="url(#{orb_id})"/>
+  <circle class="orb-1" cx="{width - 90}" cy="48" r="135" fill="url(#{orb_id})"/>
+  <circle class="orb-2" cx="80" cy="{height - 20}" r="115" fill="url(#{orb_id})"/>
 
   <g clip-path="url(#cardClip)">
     <rect x="6" y="6" width="{width - 12}" height="{height - 12}" rx="22" fill="url(#glassSurface)"/>
-    <path d="M28 7 H{width - 28}" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2"/>
+    <path d="M28 7 H{width - 28}" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.2"/>
     <rect class="shimmer" x="0" y="0" width="180" height="{height + 40}" fill="url(#shimmerBeam)"/>
   </g>
   <rect x="6" y="6" width="{width - 12}" height="{height - 12}" rx="22" stroke="url(#glassBorder)" stroke-width="1.4"/>
+  <rect class="comet" x="6" y="6" width="{width - 12}" height="{height - 12}" rx="22" stroke="{accent}" stroke-width="1.8" filter="url(#softGlow)"/>
 
   <!-- Status Pill -->
   <circle class="pulse" cx="42" cy="38" r="4.5" fill="{accent}" filter="url(#softGlow)"/>
   <text x="56" y="42" fill="{accent}" font-size="11.5" font-weight="700" letter-spacing="1.5" class="font-mono">{escape(tag)}</text>
 
   <!-- Arrow Indicator -->
-  <g transform="translate({width - 56}, 26)" opacity="0.85">
+  <g transform="translate({width - 56}, 26)" opacity="0.9">
     <rect width="30" height="30" rx="10" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
-    <text x="15" y="20" text-anchor="middle" fill="#E2E8F0" font-size="14" font-weight="700" class="font-sans">↗</text>
+    <text x="15" y="20" text-anchor="middle" fill="#F8FAFC" font-size="14" font-weight="700" class="font-sans">↗</text>
   </g>
 
   <text x="36" y="84" fill="#FFFFFF" font-size="27" font-weight="800" class="font-sans">{escape(title)}</text>
   <text x="36" y="114" fill="#CBD5E1" font-size="14.5" font-weight="400" class="font-sans">{escape(desc1)}</text>
-  <text x="36" y="136" fill="#94A3B8" font-size="13.5" font-weight="400" class="font-sans">{escape(desc2)}</text>
+  <text x="36" y="137" fill="#94A3B8" font-size="13.5" font-weight="400" class="font-sans">{escape(desc2)}</text>
 
   {''.join(chip_svg)}
 </svg>"""
@@ -578,33 +636,34 @@ def build_tech_stack_svg() -> str:
         col = idx % 4
         row = idx // 4
         x = 36 + col * 284
-        y = 74 + row * 82
-        bob_cls = "bob-1" if idx % 2 == 0 else "bob-2"
+        y = 74 + row * 84
+        bob_cls = f"bob-{(idx % 4) + 1}"
         tiles.append(
             f'<g transform="translate({x}, {y})"><g class="{bob_cls}">'
-            f'<rect width="268" height="66" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>'
-            f'<circle class="pulse" cx="26" cy="33" r="8" fill="{color}" opacity="0.9" filter="url(#softGlow)"/>'
-            f'<circle cx="26" cy="33" r="4" fill="#FFFFFF" opacity="0.85"/>'
-            f'<text x="48" y="30" fill="#F8FAFC" font-size="16" font-weight="700" class="font-sans">{name}</text>'
-            f'<text x="48" y="49" fill="#94A3B8" font-size="11.5" font-weight="500" class="font-mono">{sub}</text>'
+            f'<rect width="268" height="68" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>'
+            f'<circle class="spin-cw" cx="28" cy="34" r="13" stroke="{color}" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="4 4"/>'
+            f'<circle class="pulse" cx="28" cy="34" r="7.5" fill="{color}" opacity="0.9" filter="url(#softGlow)"/>'
+            f'<circle cx="28" cy="34" r="3.5" fill="#FFFFFF" opacity="0.9"/>'
+            f'<text x="52" y="31" fill="#F8FAFC" font-size="16" font-weight="700" class="font-sans">{name}</text>'
+            f'<text x="52" y="50" fill="#94A3B8" font-size="11.5" font-weight="500" class="font-mono">{sub}</text>'
             f'</g></g>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="258" viewBox="0 0 1200 258" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="264" viewBox="0 0 1200 264" fill="none">
   <defs>
     {SHARED_DEFS}
-    <clipPath id="techClip"><rect x="12" y="10" width="1176" height="238" rx="24"/></clipPath>
+    <clipPath id="techClip"><rect x="12" y="10" width="1176" height="244" rx="24"/></clipPath>
   </defs>
   <style>{SHARED_STYLES}</style>
-  <rect width="1200" height="258" rx="26" fill="url(#obsidianBg)"/>
+  <rect width="1200" height="264" rx="26" fill="url(#obsidianBg)"/>
   <circle class="orb-1" cx="180" cy="130" r="180" fill="url(#orbCyan)"/>
   <circle class="orb-2" cx="1020" cy="120" r="190" fill="url(#orbEmerald)"/>
 
   <g clip-path="url(#techClip)">
-    <rect x="12" y="10" width="1176" height="238" rx="24" fill="url(#glassSurface)"/>
+    <rect x="12" y="10" width="1176" height="244" rx="24" fill="url(#glassSurface)"/>
     <rect class="shimmer" x="0" y="0" width="220" height="280" fill="url(#shimmerBeam)"/>
   </g>
-  <rect x="12" y="10" width="1176" height="238" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+  <rect x="12" y="10" width="1176" height="244" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
   <text x="36" y="48" fill="#C084FC" font-size="12" font-weight="700" letter-spacing="2" class="font-mono">GLASS DOCK // CORE STACK &amp; TOOLING</text>
   {''.join(tiles)}
@@ -612,28 +671,30 @@ def build_tech_stack_svg() -> str:
 
 
 def build_github_stats_svg(m: dict) -> str:
-    # Rank ring geometry
     radius = 52
     circ = 2 * math.pi * radius
     offset = circ * (1 - m["rank_pct"] / 100.0)
 
-    # Language bars
     lang_rows = []
     for idx, lang in enumerate(m["languages"][:6]):
-        y = 82 + idx * 36
-        bar_w = max(18, (lang["pct"] / 100.0) * 350)
+        y = 78 + idx * 38
+        bar_w = max(24.0, (lang["pct"] / 100.0) * 502.0)
+        delay = idx * 0.14
         lang_rows.append(
             f'<text x="640" y="{y + 13}" fill="#E2E8F0" font-size="13.5" font-weight="600" class="font-sans">{escape(lang["name"])}</text>'
             f'<text x="1142" y="{y + 13}" text-anchor="end" fill="#94A3B8" font-size="12.5" font-weight="600" class="font-mono">{lang["pct"]}%</text>'
-            f'<rect x="640" y="{y + 20}" width="502" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.08"/>'
-            f'<rect x="640" y="{y + 20}" width="{bar_w * 1.43:.1f}" height="8" rx="4" fill="{lang["color"]}" opacity="0.92"/>'
+            f'<rect x="640" y="{y + 20}" width="502" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.08"/>'
+            f'<g style="transform-origin: 640px {y + 24.5}px; animation: barGrow 1.2s ease-out {delay:.2f}s both;">'
+            f'<rect x="640" y="{y + 20}" width="{bar_w:.1f}" height="9" rx="4.5" fill="{lang["color"]}" opacity="0.95"/>'
+            f'<circle class="pulse" cx="{640 + bar_w:.1f}" cy="{y + 24.5}" r="4.5" fill="{lang["color"]}" filter="url(#softGlow)"/>'
+            f'</g>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="334" viewBox="0 0 1200 334" fill="none">
   <defs>
     {SHARED_DEFS}
-    <clipPath id="statsLeft"><rect x="12" y="10" width="578" height="310" rx="24"/></clipPath>
-    <clipPath id="statsRight"><rect x="610" y="10" width="578" height="310" rx="24"/></clipPath>
+    <clipPath id="statsLeft"><rect x="12" y="10" width="578" height="314" rx="24"/></clipPath>
+    <clipPath id="statsRight"><rect x="610" y="10" width="578" height="314" rx="24"/></clipPath>
   </defs>
   <style>
     {SHARED_STYLES}
@@ -643,41 +704,41 @@ def build_github_stats_svg(m: dict) -> str:
     }}
     .rank-ring {{ animation: ringFill 1.8s ease-out forwards; }}
   </style>
-  <rect width="1200" height="330" rx="26" fill="url(#obsidianBg)"/>
+  <rect width="1200" height="334" rx="26" fill="url(#obsidianBg)"/>
   <circle class="orb-1" cx="220" cy="170" r="190" fill="url(#orbCyan)"/>
   <circle class="orb-2" cx="950" cy="140" r="200" fill="url(#orbViolet)"/>
 
   <!-- Left Glass Panel: Telemetry -->
   <g clip-path="url(#statsLeft)">
-    <rect x="12" y="10" width="578" height="310" rx="24" fill="url(#glassSurface)"/>
+    <rect x="12" y="10" width="578" height="314" rx="24" fill="url(#glassSurface)"/>
     <rect class="shimmer" x="0" y="0" width="200" height="340" fill="url(#shimmerBeam)"/>
   </g>
-  <rect x="12" y="10" width="578" height="310" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+  <rect x="12" y="10" width="578" height="314" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
   <text x="42" y="46" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="2" class="font-mono">LIVE TELEMETRY // @{escape(m['login'].upper())}</text>
 
-  <!-- Stat Rows -->
   <g transform="translate(42, 74)">
-    <rect width="318" height="44" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
-    <text x="16" y="27" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Total Contributions (12m)</text>
-    <text x="302" y="27" text-anchor="end" fill="#38BDF8" font-size="16" font-weight="700" class="font-mono">{m['total_contributions']:,}</text>
+    <rect width="318" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <text x="16" y="28" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Total Contributions (12m)</text>
+    <text x="302" y="28" text-anchor="end" fill="#38BDF8" font-size="16" font-weight="700" class="font-mono">{m['total_contributions']:,}</text>
 
-    <rect y="54" width="318" height="44" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
-    <text x="16" y="81" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Total Commits</text>
-    <text x="302" y="81" text-anchor="end" fill="#C084FC" font-size="16" font-weight="700" class="font-mono">{m['total_commits']:,}</text>
+    <rect y="56" width="318" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <text x="16" y="84" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Total Commits</text>
+    <text x="302" y="84" text-anchor="end" fill="#C084FC" font-size="16" font-weight="700" class="font-mono">{m['total_commits']:,}</text>
 
-    <rect y="108" width="318" height="44" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
-    <text x="16" y="135" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Public Repositories</text>
-    <text x="302" y="135" text-anchor="end" fill="#34D399" font-size="16" font-weight="700" class="font-mono">{m['total_repos']}</text>
+    <rect y="112" width="318" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <text x="16" y="140" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Public Repositories</text>
+    <text x="302" y="140" text-anchor="end" fill="#34D399" font-size="16" font-weight="700" class="font-mono">{m['total_repos']}</text>
 
-    <rect y="162" width="318" height="44" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
-    <text x="16" y="189" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Stars Earned · Followers</text>
-    <text x="302" y="189" text-anchor="end" fill="#F472B6" font-size="16" font-weight="700" class="font-mono">{m['total_stars']} ★ · {m['followers']}</text>
+    <rect y="168" width="318" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <text x="16" y="196" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Stars Earned · Followers</text>
+    <text x="302" y="196" text-anchor="end" fill="#F472B6" font-size="16" font-weight="700" class="font-mono">{m['total_stars']} ★ · {m['followers']}</text>
   </g>
 
   <!-- Animated Rank Ring -->
-  <g transform="translate(476, 175)">
-    <circle cx="0" cy="0" r="76" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+  <g transform="translate(476, 178)">
+    <circle cx="0" cy="0" r="80" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <circle class="spin-cw" cx="0" cy="0" r="68" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="6 8"/>
     <circle cx="0" cy="0" r="{radius}" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="10"/>
     <circle class="rank-ring" cx="0" cy="0" r="{radius}" stroke="url(#cyanViolet)" stroke-width="10" stroke-linecap="round"
             stroke-dasharray="{circ:.1f}" stroke-dashoffset="{offset:.1f}" transform="rotate(-90)"/>
@@ -687,10 +748,10 @@ def build_github_stats_svg(m: dict) -> str:
 
   <!-- Right Glass Panel: Top Languages -->
   <g clip-path="url(#statsRight)">
-    <rect x="610" y="10" width="578" height="310" rx="24" fill="url(#glassSurface)"/>
+    <rect x="610" y="10" width="578" height="314" rx="24" fill="url(#glassSurface)"/>
     <rect class="shimmer" x="450" y="0" width="200" height="340" fill="url(#shimmerBeam)"/>
   </g>
-  <rect x="610" y="10" width="578" height="310" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+  <rect x="610" y="10" width="578" height="314" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
   <text x="640" y="46" fill="#C084FC" font-size="12" font-weight="700" letter-spacing="2" class="font-mono">LANGUAGE MATRIX // BY CODEBASE</text>
   {''.join(lang_rows)}
@@ -698,15 +759,12 @@ def build_github_stats_svg(m: dict) -> str:
 
 
 def build_activity_svg(m: dict) -> str:
-    # Build smooth SVG path for last 42 days
     recent = m["recent_days"]
-    max_val = max((c for _, c in recent), default=1)
-    # Cap spike visually with sqrt scale so normal days also show rich wave motion
     scaled = [math.sqrt(c) for _, c in recent]
     max_s = max(scaled) if max(scaled) > 0 else 1.0
 
-    gx0, gy0 = 48, 286
-    gw, gh = 1104, 118
+    gx0, gy0 = 56, 286
+    gw, gh = 1088, 114
     pts = []
     for i, s in enumerate(scaled):
         x = gx0 + (i / max(1, len(scaled) - 1)) * gw
@@ -719,8 +777,9 @@ def build_activity_svg(m: dict) -> str:
     dots = []
     for i, ((x, y), (dt, cnt)) in enumerate(zip(pts, recent)):
         if cnt > 0 and (i % 2 == 0 or cnt >= 15):
-            r = 4.5 if cnt >= 20 else 3.2
-            dots.append(f'<circle class="pulse" cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#38BDF8" filter="url(#softGlow)"/>')
+            r = 4.8 if cnt >= 20 else 3.4
+            cls = f"twinkle-{(i % 3) + 1}"
+            dots.append(f'<circle class="{cls}" cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#38BDF8" filter="url(#softGlow)"/>')
 
     cards = [
         ("CURRENT STREAK", f"{m['current_streak']} Days", "#38BDF8", "Active rhythm"),
@@ -732,23 +791,24 @@ def build_activity_svg(m: dict) -> str:
     for idx, (label, val, col, sub) in enumerate(cards):
         cx = 36 + idx * 284
         card_svgs.append(
-            f'<g transform="translate({cx}, 56)">'
+            f'<g transform="translate({cx}, 56)" class="bob-{(idx % 2) + 1}">'
             f'<rect width="268" height="86" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>'
+            f'<rect x="18" y="0" width="54" height="2.5" rx="1.25" fill="{col}"/>'
             f'<text x="18" y="25" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1.2" class="font-mono">{label}</text>'
             f'<text x="18" y="54" fill="{col}" font-size="24" font-weight="800" class="font-sans">{escape(val)}</text>'
             f'<text x="18" y="74" fill="#64748B" font-size="11.5" font-weight="500" class="font-sans">{escape(sub)}</text>'
             f'</g>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="334" viewBox="0 0 1200 334" fill="none">
   <defs>
     {SHARED_DEFS}
     <linearGradient id="waveArea" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.38"/>
-      <stop offset="60%" stop-color="#8B5CF6" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.40"/>
+      <stop offset="60%" stop-color="#8B5CF6" stop-opacity="0.15"/>
       <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.0"/>
     </linearGradient>
-    <clipPath id="actClip"><rect x="12" y="10" width="1176" height="310" rx="24"/></clipPath>
+    <clipPath id="actClip"><rect x="12" y="10" width="1176" height="314" rx="24"/></clipPath>
   </defs>
   <style>
     {SHARED_STYLES}
@@ -756,16 +816,20 @@ def build_activity_svg(m: dict) -> str:
       stroke-dasharray: 1800;
       animation: drawLine 2.4s ease-out forwards;
     }}
+    .wave-flow {{
+      stroke-dasharray: 28 212;
+      animation: flowDash 4s linear infinite;
+    }}
   </style>
-  <rect width="1200" height="330" rx="26" fill="url(#obsidianBg)"/>
+  <rect width="1200" height="334" rx="26" fill="url(#obsidianBg)"/>
   <circle class="orb-1" cx="300" cy="210" r="190" fill="url(#orbEmerald)"/>
   <circle class="orb-2" cx="920" cy="200" r="200" fill="url(#orbPink)"/>
 
   <g clip-path="url(#actClip)">
-    <rect x="12" y="10" width="1176" height="310" rx="24" fill="url(#glassSurface)"/>
+    <rect x="12" y="10" width="1176" height="314" rx="24" fill="url(#glassSurface)"/>
     <rect class="shimmer" x="0" y="0" width="220" height="340" fill="url(#shimmerBeam)"/>
   </g>
-  <rect x="12" y="10" width="1176" height="310" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+  <rect x="12" y="10" width="1176" height="314" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
   <text x="36" y="40" fill="#34D399" font-size="12" font-weight="700" letter-spacing="2" class="font-mono">ACTIVITY WAVE &amp; STREAK TELEMETRY // LAST 42 DAYS</text>
   <text x="1164" y="40" text-anchor="end" fill="#64748B" font-size="11" font-weight="500" class="font-mono">UPDATED {escape(m['updated_at'])}</text>
@@ -773,32 +837,35 @@ def build_activity_svg(m: dict) -> str:
   {''.join(card_svgs)}
 
   <!-- Graph Container -->
-  <rect x="36" y="156" width="1128" height="144" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+  <rect x="36" y="156" width="1128" height="146" rx="16" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
   <path d="{area_d}" fill="url(#waveArea)"/>
   <path class="wave-line" d="{line_d}" stroke="url(#cyanViolet)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path class="wave-flow" d="{line_d}" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.85" filter="url(#softGlow)"/>
   {''.join(dots)}
 </svg>"""
 
 
 def build_footer_svg() -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="128" viewBox="0 0 1200 128" fill="none">
   <defs>
     {SHARED_DEFS}
-    <clipPath id="footClip"><rect x="12" y="8" width="1176" height="104" rx="24"/></clipPath>
+    <clipPath id="footClip"><rect x="12" y="8" width="1176" height="112" rx="24"/></clipPath>
   </defs>
   <style>{SHARED_STYLES}</style>
-  <rect width="1200" height="120" rx="26" fill="url(#obsidianBg)"/>
-  <circle class="orb-1" cx="250" cy="60" r="140" fill="url(#orbCyan)"/>
-  <circle class="orb-2" cx="950" cy="60" r="140" fill="url(#orbViolet)"/>
+  <rect width="1200" height="128" rx="26" fill="url(#obsidianBg)"/>
+  <circle class="orb-1" cx="250" cy="64" r="145" fill="url(#orbCyan)"/>
+  <circle class="orb-2" cx="950" cy="64" r="145" fill="url(#orbViolet)"/>
 
   <g clip-path="url(#footClip)">
-    <rect x="12" y="8" width="1176" height="104" rx="24" fill="url(#glassSurface)"/>
+    <rect x="12" y="8" width="1176" height="112" rx="24" fill="url(#glassSurface)"/>
+    <path d="M12 94 Q 300 66, 600 94 T 1188 94 L 1188 120 L 12 120 Z" fill="#38BDF8" fill-opacity="0.06"/>
+    <path d="M12 100 Q 320 122, 620 96 T 1188 100 L 1188 120 L 12 120 Z" fill="#C084FC" fill-opacity="0.06"/>
     <rect class="shimmer" x="0" y="0" width="220" height="140" fill="url(#shimmerBeam)"/>
   </g>
-  <rect x="12" y="8" width="1176" height="104" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+  <rect x="12" y="8" width="1176" height="112" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
 
-  <text x="600" y="54" text-anchor="middle" fill="url(#auroraText)" font-size="20" font-weight="700" class="font-sans">Crafted in Liquid Glass · Let's build something extraordinary.</text>
-  <text x="600" y="82" text-anchor="middle" fill="#94A3B8" font-size="12.5" font-weight="500" letter-spacing="1.2" class="font-mono">ABHINAV GIRI · @ABHINAVGIRI45 · INDIA</text>
+  <text x="600" y="54" text-anchor="middle" fill="url(#auroraText)" font-size="21" font-weight="700" class="font-sans">Crafted in Liquid Glass · Let's build something extraordinary.</text>
+  <text x="600" y="84" text-anchor="middle" fill="#94A3B8" font-size="12.5" font-weight="500" letter-spacing="1.4" class="font-mono">ABHINAV GIRI · @ABHINAVGIRI45 · INDIA</text>
 </svg>"""
 
 
@@ -811,6 +878,11 @@ def main() -> None:
 
     outputs = {
         "hero-glass.svg": build_hero_svg(m),
+        "pill-github.svg": build_pill_svg("GitHub Dev", "#38BDF8", 174),
+        "pill-web.svg": build_pill_svg("giri-os.pages.dev", "#C084FC", 206),
+        "pill-x.svg": build_pill_svg("X · @AbhinavGiri45", "#E2E8F0", 206),
+        "pill-ig.svg": build_pill_svg("Instagram", "#F472B6", 168),
+        "pill-mail.svg": build_pill_svg("Say Hello", "#34D399", 164),
         "about-connect-glass.svg": build_about_svg(),
         "project-giri-os.svg": build_project_card_svg(
             "Giri OS",
@@ -852,12 +924,12 @@ def main() -> None:
             "Abyntra / Girionix AI",
             "MULTIMODAL AI WORKSPACE",
             "Next-generation multimodal AI assistant, workspace &amp; native Android companion.",
-            "Built for fast local &amp; cloud workflows.",
+            "Built for fast local &amp; cloud AI workflows.",
             ["Shell", "JavaScript", "Kotlin", "AI"],
             "#38BDF8",
             "orbCyan",
             width=1180,
-            height=175,
+            height=208,
         ),
         "tech-stack-glass.svg": build_tech_stack_svg(),
         "github-stats-glass.svg": build_github_stats_svg(m),

@@ -4,38 +4,27 @@
 
 <br/><br/>
 
-<!-- Glassy Connect Dock -->
-<a href="https://github.com/abhinavgiri45"><img src="https://img.shields.io/badge/GitHub-Developer%20Program-0B1120?style=for-the-badge&logo=github&logoColor=38BDF8" alt="GitHub" /></a>
-<a href="https://giri-os.pages.dev"><img src="https://img.shields.io/badge/Website-giri--os.pages.dev-0B1120?style=for-the-badge&logo=googlechrome&logoColor=C084FC" alt="Website" /></a>
-<a href="https://x.com/AbhinavGiri45"><img src="https://img.shields.io/badge/X-@AbhinavGiri45-0B1120?style=for-the-badge&logo=x&logoColor=E2E8F0" alt="X" /></a>
-<a href="https://instagram.com/abhinavgiri45"><img src="https://img.shields.io/badge/Instagram-@abhinavgiri45-0B1120?style=for-the-badge&logo=instagram&logoColor=F472B6" alt="Instagram" /></a>
-<a href="mailto:abhinavgiri370@gmail.com"><img src="https://img.shields.io/badge/Email-Say%20Hello-0B1120?style=for-the-badge&logo=gmail&logoColor=34D399" alt="Email" /></a>
-<img src="https://komarev.com/ghpvc/?username=abhinavgiri45&label=VIEWS&color=0B1120&style=for-the-badge" alt="Profile Views" />
+<!-- Clickable Liquid Glass Connect Pills -->
+<a href="https://github.com/abhinavgiri45"><img src="./assets/pill-github.svg" alt="GitHub Dev" height="40" /></a>&nbsp;
+<a href="https://giri-os.pages.dev"><img src="./assets/pill-web.svg" alt="giri-os.pages.dev" height="40" /></a>&nbsp;
+<a href="https://x.com/AbhinavGiri45"><img src="./assets/pill-x.svg" alt="X @AbhinavGiri45" height="40" /></a>&nbsp;
+<a href="https://instagram.com/abhinavgiri45"><img src="./assets/pill-ig.svg" alt="Instagram" height="40" /></a>&nbsp;
+<a href="mailto:abhinavgiri370@gmail.com"><img src="./assets/pill-mail.svg" alt="Say Hello" height="40" /></a>
 
 <br/><br/>
 
 <img src="./assets/about-connect-glass.svg" alt="About Abhinav Giri" width="100%" />
 
-</div>
-
-<br/>
+<br/><br/>
 
 <!-- Clickable Liquid Glass Project Bento Grid -->
-<div align="center">
+<a href="https://giri-os.pages.dev"><img src="./assets/project-giri-os.svg" alt="Giri OS" width="49%" /></a>&nbsp;<a href="https://giri-orbit.pages.dev"><img src="./assets/project-giri-orbit.svg" alt="Giri Orbit" width="49%" /></a>
 
-<a href="https://giri-os.pages.dev"><img src="./assets/project-giri-os.svg" alt="Giri OS" width="49%" /></a>
-<a href="https://giri-orbit.pages.dev"><img src="./assets/project-giri-orbit.svg" alt="Giri Orbit" width="49%" /></a>
-
-<a href="https://pustakverse.pages.dev"><img src="./assets/project-pustakverse.svg" alt="PustakVerse" width="49%" /></a>
-<a href="https://github.com/abhinavgiri45/jatayu"><img src="./assets/project-jatayu.svg" alt="JATAYU" width="49%" /></a>
+<a href="https://pustakverse.pages.dev"><img src="./assets/project-pustakverse.svg" alt="PustakVerse" width="49%" /></a>&nbsp;<a href="https://github.com/abhinavgiri45/jatayu"><img src="./assets/project-jatayu.svg" alt="JATAYU" width="49%" /></a>
 
 <a href="https://github.com/abhinavgiri45/girionix-ai"><img src="./assets/project-girionix.svg" alt="Abyntra / Girionix AI" width="100%" /></a>
 
-</div>
-
-<br/>
-
-<div align="center">
+<br/><br/>
 
 <img src="./assets/tech-stack-glass.svg" alt="Core Stack & Tooling" width="100%" />
 
