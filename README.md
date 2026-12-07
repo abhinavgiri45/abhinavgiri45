@@ -16,15 +16,29 @@
 
 <br/><br/>
 
-<a href="https://giri-os.pages.dev"><img src="./assets/project-giri-os.svg" alt="Giri OS" width="48.5%" /></a> <a href="https://giri-orbit.pages.dev"><img src="./assets/project-giri-orbit.svg" alt="Giri Orbit" width="48.5%" /></a>
+<!-- Live Websites Grid (3 + 2) -->
+<a href="https://giri-os.pages.dev/"><img src="./assets/site-giri-os.svg" alt="Giri OS Website" width="32%" /></a> <a href="https://giri-orbit.pages.dev/"><img src="./assets/site-giri-orbit.svg" alt="Giri Orbit Website" width="32%" /></a> <a href="https://pustakverse.pages.dev/"><img src="./assets/site-pustakverse.svg" alt="PustakVerse Website" width="32%" /></a>
 
 <br/>
 
-<a href="https://pustakverse.pages.dev"><img src="./assets/project-pustakverse.svg" alt="PustakVerse" width="48.5%" /></a> <a href="https://github.com/abhinavgiri45/jatayu"><img src="./assets/project-jatayu.svg" alt="JATAYU" width="48.5%" /></a>
+<a href="https://girionix-ai.pages.dev/"><img src="./assets/site-girionix.svg" alt="Girionix AI Website" width="48.5%" /></a> <a href="https://jatayu-5dm.pages.dev/"><img src="./assets/site-jatayu.svg" alt="JATAYU Website" width="48.5%" /></a>
+
+<br/><br/>
+
+<!-- Featured Repositories Bento Grid (2 + 2 + 1) -->
+<a href="https://github.com/abhinavgiri45/giri-os"><img src="./assets/project-giri-os.svg" alt="Giri OS" width="48.5%" /></a> <a href="https://github.com/abhinavgiri45/giri-orbit"><img src="./assets/project-giri-orbit.svg" alt="Giri Orbit" width="48.5%" /></a>
+
+<br/>
+
+<a href="https://github.com/abhinavgiri45/PustakVerse"><img src="./assets/project-pustakverse.svg" alt="PustakVerse" width="48.5%" /></a> <a href="https://github.com/abhinavgiri45/jatayu"><img src="./assets/project-jatayu.svg" alt="JATAYU" width="48.5%" /></a>
 
 <br/>
 
 <a href="https://github.com/abhinavgiri45/girionix-ai"><img src="./assets/project-girionix.svg" alt="Girionix AI" width="100%" /></a>
+
+<br/><br/>
+
+<img src="./assets/suite-breakdown-glass.svg" alt="Ecosystem & Architecture Overview" width="100%" />
 
 <br/><br/>
 
@@ -33,6 +47,10 @@
 <br/><br/>
 
 <img src="./assets/tech-stack-glass.svg" alt="Languages, Tools & Platforms" width="100%" />
+
+<br/><br/>
+
+<img src="./assets/highlights-glass.svg" alt="Highlights & Milestones" width="100%" />
 
 <br/><br/>
 

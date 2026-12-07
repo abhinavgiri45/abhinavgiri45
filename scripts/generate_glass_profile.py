@@ -963,6 +963,122 @@ def build_activity_svg(m: dict) -> str:
 </svg>"""
 
 
+def build_site_card_svg(name: str, domain: str, role: str, accent: str, orb_id: str, width: int = 382, height: int = 124) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none">
+  <defs>
+    {SHARED_DEFS}
+    <clipPath id="siteClip"><rect x="4" y="4" width="{width - 8}" height="{height - 8}" rx="20"/></clipPath>
+  </defs>
+  <style>{SHARED_STYLES}</style>
+  <rect width="{width}" height="{height}" rx="22" fill="url(#obsidianBg)"/>
+  <circle class="orb-1" cx="{width - 60}" cy="34" r="90" fill="url(#{orb_id})"/>
+
+  <g clip-path="url(#siteClip)">
+    <rect x="4" y="4" width="{width - 8}" height="{height - 8}" rx="20" fill="url(#glassSurface)"/>
+    <path d="M24 5 H{width - 24}" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.2"/>
+    <rect class="shimmer" x="0" y="0" width="140" height="{height + 20}" fill="url(#shimmerBeam)"/>
+  </g>
+  <rect x="4" y="4" width="{width - 8}" height="{height - 8}" rx="20" stroke="url(#glassBorder)" stroke-width="1.3"/>
+  <rect class="comet" x="4" y="4" width="{width - 8}" height="{height - 8}" rx="20" stroke="{accent}" stroke-width="1.6" filter="url(#softGlow)"/>
+
+  <circle class="pulse" cx="26" cy="30" r="4.2" fill="#34D399" filter="url(#softGlow)"/>
+  <text x="38" y="34" fill="#34D399" font-size="10.5" font-weight="700" letter-spacing="1.2" class="font-mono">LIVE</text>
+
+  <g transform="translate({width - 42}, 18)" opacity="0.9">
+    <rect width="26" height="26" rx="8" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
+    <text x="13" y="17.5" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700" class="font-sans">↗</text>
+  </g>
+
+  <text x="24" y="66" fill="#FFFFFF" font-size="20" font-weight="800" class="font-sans">{escape(name)}</text>
+  <text x="24" y="88" fill="{accent}" font-size="12.5" font-weight="600" class="font-mono">{escape(domain)}</text>
+  <text x="24" y="106" fill="#94A3B8" font-size="11.5" font-weight="400" class="font-sans">{escape(role)}</text>
+</svg>"""
+
+
+def build_suite_breakdown_svg() -> str:
+    rows = [
+        ("Giri OS", "Linux-based desktop OS · Custom editions, docs & official releases", "#38BDF8", "Python · Shell · TS"),
+        ("Giri Orbit", "Drift Docs · Axis Sheets · Kinetic Presentations · Aegis PDF Studio", "#C084FC", "Win32 C++ · Web · APK"),
+        ("PustakVerse", "Books, discovery & calmer reading experience on the web", "#34D399", "HTML · JS · Python"),
+        ("JATAYU", "Open-source Indian navigation, positioning & mapping stack", "#F472B6", "TS · C++ · QML · CMake"),
+        ("Girionix AI", "Multimodal AI assistant workspace & native Android APK", "#38BDF8", "Shell · JS · Kotlin"),
+    ]
+    row_svgs = []
+    for idx, (title, desc, col, stack) in enumerate(rows):
+        y = 74 + idx * 54
+        row_svgs.append(
+            f'<g transform="translate(36, {y})"><g class="bob-{(idx % 3) + 1}">'
+            f'<rect width="1128" height="44" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>'
+            f'<circle class="pulse" cx="22" cy="22" r="4.5" fill="{col}" filter="url(#softGlow)"/>'
+            f'<text x="40" y="27" fill="#FFFFFF" font-size="15" font-weight="700" class="font-sans">{escape(title)}</text>'
+            f'<text x="195" y="27" fill="#CBD5E1" font-size="13.5" font-weight="400" class="font-sans">{escape(desc)}</text>'
+            f'<text x="1108" y="27" text-anchor="end" fill="{col}" font-size="12" font-weight="600" class="font-mono">{escape(stack)}</text>'
+            f'</g></g>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="368" viewBox="0 0 1200 368" fill="none">
+  <defs>
+    {SHARED_DEFS}
+    <clipPath id="suiteClip"><rect x="12" y="10" width="1176" height="348" rx="24"/></clipPath>
+  </defs>
+  <style>{SHARED_STYLES}</style>
+  <rect width="1200" height="368" rx="26" fill="url(#obsidianBg)"/>
+  <circle class="orb-1" cx="200" cy="180" r="190" fill="url(#orbCyan)"/>
+  <circle class="orb-2" cx="1000" cy="190" r="190" fill="url(#orbViolet)"/>
+
+  <g clip-path="url(#suiteClip)">
+    <rect x="12" y="10" width="1176" height="348" rx="24" fill="url(#glassSurface)"/>
+    <rect class="shimmer" x="0" y="0" width="220" height="380" fill="url(#shimmerBeam)"/>
+  </g>
+  <rect x="12" y="10" width="1176" height="348" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+
+  <text x="36" y="48" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="1.6" class="font-mono">ECOSYSTEM &amp; ARCHITECTURE OVERVIEW</text>
+  {''.join(row_svgs)}
+</svg>"""
+
+
+def build_highlights_svg(m: dict) -> str:
+    items = [
+        ("GITHUB DEV PROGRAM", "Verified Member", "Building open-source tools", "#38BDF8"),
+        ("5 LIVE WEBSITES", "Cloudflare &amp; GH Pages", "giri-os · orbit · pustak · jatayu · ai", "#C084FC"),
+        ("CROSS-PLATFORM", "OS · Desktop · Mobile", "Linux, Win32 C++, Android APK", "#34D399"),
+        ("ACTIVE BUILDER", f"{m['total_contributions']:,} Contribs", f"Across {m['total_repos']} public repos", "#F472B6"),
+    ]
+    cards = []
+    for idx, (tag, title, sub, col) in enumerate(items):
+        x = 36 + idx * 284
+        cards.append(
+            f'<g transform="translate({x}, 66)"><g class="bob-{(idx % 4) + 1}">'
+            f'<rect width="268" height="108" rx="18" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1.1"/>'
+            f'<rect x="18" y="0" width="58" height="2.5" rx="1.25" fill="{col}"/>'
+            f'<circle class="pulse" cx="26" cy="28" r="4" fill="{col}"/>'
+            f'<text x="38" y="32" fill="{col}" font-size="10.5" font-weight="700" letter-spacing="1.2" class="font-mono">{tag}</text>'
+            f'<text x="18" y="62" fill="#FFFFFF" font-size="19" font-weight="800" class="font-sans">{title}</text>'
+            f'<text x="18" y="88" fill="#94A3B8" font-size="12" font-weight="500" class="font-sans">{sub}</text>'
+            f'</g></g>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="204" viewBox="0 0 1200 204" fill="none">
+  <defs>
+    {SHARED_DEFS}
+    <clipPath id="hlClip"><rect x="12" y="10" width="1176" height="184" rx="24"/></clipPath>
+  </defs>
+  <style>{SHARED_STYLES}</style>
+  <rect width="1200" height="204" rx="26" fill="url(#obsidianBg)"/>
+  <circle class="orb-1" cx="260" cy="100" r="160" fill="url(#orbEmerald)"/>
+  <circle class="orb-2" cx="940" cy="100" r="160" fill="url(#orbPink)"/>
+
+  <g clip-path="url(#hlClip)">
+    <rect x="12" y="10" width="1176" height="184" rx="24" fill="url(#glassSurface)"/>
+    <rect class="shimmer" x="0" y="0" width="220" height="220" fill="url(#shimmerBeam)"/>
+  </g>
+  <rect x="12" y="10" width="1176" height="184" rx="24" stroke="url(#glassBorder)" stroke-width="1.4"/>
+
+  <text x="36" y="44" fill="#34D399" font-size="12" font-weight="700" letter-spacing="1.6" class="font-mono">HIGHLIGHTS &amp; MILESTONES</text>
+  {''.join(cards)}
+</svg>"""
+
+
 def build_footer_svg() -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="128" viewBox="0 0 1200 128" fill="none">
   <defs>
@@ -1051,6 +1167,13 @@ def main() -> None:
             width=1180,
             height=195,
         ),
+        "site-giri-os.svg": build_site_card_svg("Giri OS", "giri-os.pages.dev", "Official Linux OS portal & docs", "#38BDF8", "orbCyan"),
+        "site-giri-orbit.svg": build_site_card_svg("Giri Orbit", "giri-orbit.pages.dev", "Cloud-free office suite online", "#C084FC", "orbViolet"),
+        "site-pustakverse.svg": build_site_card_svg("PustakVerse", "pustakverse.pages.dev", "Books & learning platform", "#34D399", "orbEmerald"),
+        "site-girionix.svg": build_site_card_svg("Girionix AI", "girionix-ai.pages.dev", "Multimodal AI web workspace", "#38BDF8", "orbCyan", width=580, height=124),
+        "site-jatayu.svg": build_site_card_svg("JATAYU", "jatayu-5dm.pages.dev", "Indian navigation & mapping web", "#F472B6", "orbPink", width=580, height=124),
+        "suite-breakdown-glass.svg": build_suite_breakdown_svg(),
+        "highlights-glass.svg": build_highlights_svg(m),
         "tech-stack-glass.svg": build_tech_stack_svg(),
         "focus-areas-glass.svg": build_focus_areas_svg(),
         "github-stats-glass.svg": build_github_stats_svg(m),
