@@ -217,11 +217,11 @@
   <g transform="translate(42, 74)">
     <rect width="312" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
     <text x="16" y="28" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Contributions (12m)</text>
-    <text x="296" y="28" text-anchor="end" fill="#38BDF8" font-size="16" font-weight="700" class="font-mono">1,767</text>
+    <text x="296" y="28" text-anchor="end" fill="#38BDF8" font-size="16" font-weight="700" class="font-mono">1,770</text>
 
     <rect y="56" width="312" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
     <text x="16" y="84" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Total Commits</text>
-    <text x="296" y="84" text-anchor="end" fill="#C084FC" font-size="16" font-weight="700" class="font-mono">1,754</text>
+    <text x="296" y="84" text-anchor="end" fill="#C084FC" font-size="16" font-weight="700" class="font-mono">1,757</text>
 
     <rect y="112" width="312" height="46" rx="12" fill="url(#glassSurfaceInner)" stroke="url(#glassBorderSubtle)" stroke-width="1"/>
     <text x="16" y="140" fill="#CBD5E1" font-size="13.5" font-weight="500" class="font-sans">Public Repositories</text>
