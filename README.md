@@ -8,7 +8,7 @@
 <a href="https://github.com/abhinavgiri45"><img src="./assets/pill-github.svg" alt="GitHub Dev" height="38" /></a>
 <a href="https://x.com/AbhinavGiri45"><img src="./assets/pill-x.svg" alt="X @AbhinavGiri45" height="38" /></a>
 <a href="https://instagram.com/abhinavgiri45"><img src="./assets/pill-ig.svg" alt="Instagram" height="38" /></a>
-<a href="mailto:abhinavgiri370@gmail.com"><img src="./assets/pill-mail.svg" alt="abhinavgiri370@gmail.com" height="38" /></a>
+<a href="mailto:abhinavgiri370@yahoo.com"><img src="./assets/pill-mail.svg" alt="abhinavgiri370@gmail.com" height="38" /></a>
 <br/>
 <a href="https://giri-os.pages.dev/"><img src="./assets/pill-web.svg" alt="giri-os.pages.dev" height="38" /></a>
 <a href="https://giri-orbit.pages.dev/"><img src="./assets/pill-orbit.svg" alt="giri-orbit.pages.dev" height="38" /></a>
